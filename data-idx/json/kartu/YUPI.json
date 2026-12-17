@@ -1,17 +1,24 @@
 {
  "kode": "YUPI",
- "tgl": "2026-12-16",
- "harga": 1105.0,
- "prev": 1115.0,
- "chg": -0.8968609865470878,
- "n": 412,
+ "tgl": "2026-12-17",
+ "harga": 1110.0,
+ "prev": 1105.0,
+ "chg": 0.4524886877828038,
+ "n": 413,
  "mulai": "2025-03-25",
- "ma20": 1203.25,
- "ma50": 1121.4,
- "ma200": 1331.975,
- "atr": 113.9885258267753,
- "atr_pct": 10.315703694730797,
+ "ma20": 1209.0,
+ "ma50": 1118.9,
+ "ma200": 1329.625,
+ "atr": 109.77505969629135,
+ "atr_pct": 9.889645017683906,
  "support": [
+  {
+   "level": 1048.3333333333333,
+   "sentuhan": 3,
+   "terakhir": "2026-11-19",
+   "dalam_atr": true,
+   "harga": 1045
+  },
   {
    "level": 695.0,
    "sentuhan": 1,
@@ -22,11 +29,18 @@
  ],
  "resistance": [
   {
-   "level": 1582.1739130434783,
-   "sentuhan": 23,
+   "level": 1255.0,
+   "sentuhan": 1,
+   "terakhir": "2026-10-08",
+   "dalam_atr": false,
+   "harga": 1255
+  },
+  {
+   "level": 1597.0454545454545,
+   "sentuhan": 22,
    "terakhir": "2026-12-07",
    "dalam_atr": false,
-   "harga": 1585
+   "harga": 1600
   },
   {
    "level": 2066.6666666666665,
@@ -34,131 +48,124 @@
    "terakhir": "2026-06-26",
    "dalam_atr": false,
    "harga": 2070
-  },
-  {
-   "level": 2420.0,
-   "sentuhan": 1,
-   "terakhir": "2025-07-04",
-   "dalam_atr": false,
-   "harga": 2420
   }
  ],
- "stop": 695,
+ "stop": 1045,
  "stop_asal": "klaster",
- "stop_pct": 37.10407239819005,
- "er": 0.1883445945945946,
- "er_persentil": 19.817073170731707,
- "er_n_populasi": 328,
+ "stop_pct": 5.8558558558558556,
+ "er": 0.1875,
+ "er_persentil": 18.51851851851852,
+ "er_n_populasi": 324,
  "likuiditas_median20": 124479500.0,
  "kualitas": {
   "riwayat": "cukup",
   "likuiditas": "tipis",
-  "lilin": 412,
+  "lilin": 413,
   "nilai20": 124479500.0
  },
  "beku": 0,
  "beku_sejak": null,
- "dihitung": "2026-12-16",
- "rsi": 43.55340310383666,
+ "dihitung": "2026-12-17",
+ "rsi": 44.08591114690179,
  "stochrsi": [
-  0.0,
-  3.890998369001648
+  1.2469348863354197,
+  0.7128693820644275
  ],
  "target": [
   {
-   "harga": 1585,
-   "pct": 43.43891402714932,
-   "sentuhan": 23,
-   "terakhir": "2026-12-07",
+   "harga": 1255,
+   "pct": 13.063063063063062,
+   "sentuhan": 1,
+   "terakhir": "2026-10-08",
    "fp": {
-    "n": 391,
+    "n": 392,
     "n_efektif": 20,
-    "kena": 24,
-    "stop": 11,
-    "lewat": 356,
-    "p_kena": 6.138107416879795,
-    "p_stop": 2.813299232736573,
-    "median_hari": 6.0,
+    "kena": 70,
+    "stop": 258,
+    "lewat": 64,
+    "p_kena": 17.857142857142858,
+    "p_stop": 65.81632653061224,
+    "median_hari": 7.0,
     "q1": 3,
     "q3": 12,
-    "harapan": 1.6224786196201872
+    "harapan": -1.5214193785622356
    },
    "fp60": {
-    "n": 351,
+    "n": 352,
     "n_efektif": 6,
-    "kena": 28,
-    "stop": 36,
-    "lewat": 287,
-    "p_kena": 7.977207977207977,
-    "p_stop": 10.256410256410255,
-    "median_hari": 16.5,
-    "q1": 6,
+    "kena": 73,
+    "stop": 279,
+    "lewat": 0,
+    "p_kena": 20.738636363636363,
+    "p_stop": 79.26136363636364,
+    "median_hari": 8,
+    "q1": 4,
+    "q3": 13,
+    "harapan": -1.932330057330057
+   }
+  },
+  {
+   "harga": 1600,
+   "pct": 44.14414414414414,
+   "sentuhan": 22,
+   "terakhir": "2026-12-07",
+   "fp": {
+    "n": 392,
+    "n_efektif": 20,
+    "kena": 9,
+    "stop": 262,
+    "lewat": 121,
+    "p_kena": 2.295918367346939,
+    "p_stop": 66.83673469387756,
+    "median_hari": 3,
+    "q1": 2,
+    "q3": 4,
+    "harapan": -2.900349328920757
+   },
+   "fp60": {
+    "n": 352,
+    "n_efektif": 6,
+    "kena": 18,
+    "stop": 319,
+    "lewat": 15,
+    "p_kena": 5.113636363636364,
+    "p_stop": 90.625,
+    "median_hari": 39.0,
+    "q1": 4,
     "q3": 42,
-    "harapan": -0.34033337200758007
+    "harapan": -3.0494983619983613
    }
   },
   {
    "harga": 2070,
-   "pct": 87.33031674208145,
+   "pct": 86.48648648648648,
    "sentuhan": 3,
    "terakhir": "2026-06-26",
    "fp": {
-    "n": 391,
+    "n": 392,
     "n_efektif": 20,
-    "kena": 3,
-    "stop": 11,
-    "lewat": 377,
-    "p_kena": 0.7672634271099744,
-    "p_stop": 2.813299232736573,
-    "median_hari": 15,
+    "kena": 1,
+    "stop": 266,
+    "lewat": 125,
+    "p_kena": 0.25510204081632654,
+    "p_stop": 67.85714285714286,
+    "median_hari": 3,
     "q1": 3,
-    "q3": 19,
-    "harapan": -0.3737950029510132
+    "q3": 3,
+    "harapan": -3.75298768155911
    },
    "fp60": {
-    "n": 351,
+    "n": 352,
     "n_efektif": 6,
     "kena": 0,
-    "stop": 36,
-    "lewat": 315,
+    "stop": 323,
+    "lewat": 29,
     "p_kena": 0.0,
-    "p_stop": 10.256410256410255,
+    "p_stop": 91.76136363636364,
     "median_hari": null,
     "q1": null,
     "q3": null,
-    "harapan": -3.8055458869938508
-   }
-  },
-  {
-   "harga": 2420,
-   "pct": 119.00452488687783,
-   "sentuhan": 1,
-   "terakhir": "2025-07-04",
-   "fp": {
-    "n": 391,
-    "n_efektif": 20,
-    "kena": 0,
-    "stop": 11,
-    "lewat": 380,
-    "p_kena": 0.0,
-    "p_stop": 2.813299232736573,
-    "median_hari": null,
-    "q1": null,
-    "q3": null,
-    "harapan": -1.043848584092303
-   },
-   "fp60": {
-    "n": 351,
-    "n_efektif": 6,
-    "kena": 0,
-    "stop": 36,
-    "lewat": 315,
-    "p_kena": 0.0,
-    "p_stop": 10.256410256410255,
-    "median_hari": null,
-    "q1": null,
-    "q3": null,
-    "harapan": -3.8055458869938508
+    "harapan": -5.3734131859131855
    }
   }
  ],
@@ -169,7 +176,7 @@
   "tersusut": 24.999999999999996,
   "bawah": 0,
   "atas": 65.76280471103807,
-  "median": -9.1108411431216,
+  "median": -8.917042693509197,
   "dasar": 33.33333333333333,
   "total_bulan": 21
  },
@@ -187,10 +194,10 @@
  "fundamental": {
   "name": "PT Yupi Indo Jelly Gum Tbk",
   "updated": "2026-12-12 12:44",
-  "harga_pada": "2026-12-16",
-  "pe": 15.195269526952696,
+  "harga_pada": "2026-12-17",
+  "pe": 15.264026402640264,
   "pb": 5.7943,
-  "pbv": 5.42602922690132,
+  "pbv": 5.450581395348837,
   "eps": 72.72,
   "roe": 0.25381002,
   "der": 44.369,
@@ -216,37 +223,37 @@
    "frekuensi": "kali"
   },
   "mulai": "2025-03-25",
-  "akhir": "2026-12-16",
-  "n_total": 412,
+  "akhir": "2026-12-17",
+  "n_total": 413,
   "periode": {
    "5": {
     "n": 5,
-    "beli": 33000,
-    "jual": 25600,
-    "net": 7400,
-    "porsi_beli_pct": 9.215302987992182,
-    "porsi_jual_pct": 7.148841105836358
+    "beli": 26900,
+    "jual": 32800,
+    "net": -5900,
+    "porsi_beli_pct": 8.954727030625833,
+    "porsi_jual_pct": 10.918774966711052
    },
    "20": {
     "n": 20,
-    "beli": 271200,
-    "jual": 308500,
-    "net": -37300,
-    "porsi_beli_pct": 4.856559578811647,
-    "porsi_jual_pct": 5.524515597578883
+    "beli": 270600,
+    "jual": 315100,
+    "net": -44500,
+    "porsi_beli_pct": 4.860437547149477,
+    "porsi_jual_pct": 5.659733448288249
    }
   },
   "isian_stockbit": []
  },
- "ma5": 1157.0,
- "ma100": 1214.0,
- "ma150": 1267.3,
+ "ma5": 1135.0,
+ "ma100": 1212.05,
+ "ma150": 1264.2666666666667,
  "bb20": {
-  "mid": 1203.25,
-  "atas": 1365.2152740558913,
-  "bawah": 1041.2847259441087
+  "mid": 1209.0,
+  "atas": 1347.4413233106359,
+  "bawah": 1070.5586766893641
  },
- "posisi_bb": -0.6066,
+ "posisi_bb": -0.7151,
  "ichimoku": {
   "tenkan": 1270.0,
   "kijun": 1275.0,
@@ -255,24 +262,24 @@
   "di_atas_kumo": true
  },
  "regresi60": {
-  "kemiringan": 0.30244512364545706,
-  "tengah": 1150.172131147541,
-  "posisi": -0.3291
+  "kemiringan": 0.4694359544317866,
+  "tengah": 1152.431693989071,
+  "posisi": -0.3116
  },
- "freq": 306,
- "ukuran_order": 4.2614,
- "peringkat_value": 451,
- "peringkat_volume": 611,
- "peringkat_freq": 362,
- "porsi_asing": 0.1318,
- "net_asing_rp": -5425000,
- "label_fd": "F 13% : D 87%",
- "tiket_avg": 490826.8,
+ "freq": 65,
+ "ukuran_order": 3.3077,
+ "peringkat_value": 653,
+ "peringkat_volume": 726,
+ "peringkat_freq": 621,
+ "porsi_asing": 0.1688,
+ "net_asing_rp": -8160500,
+ "label_fd": "F 17% : D 83%",
+ "tiket_avg": 371915.38,
  "tiket_avg_med60": 497752.81,
- "tiket_lonjakan": 0.9861,
- "asing_net_5h": 5441500,
- "asing_net_20h": -61958500,
- "asing_streak": -1,
+ "tiket_lonjakan": 0.7472,
+ "asing_net_5h": -10028000,
+ "asing_net_20h": -70119000,
+ "asing_streak": -2,
  "tiket_broker_maks": null,
  "broker_tiket_maks_kode": null,
  "bval_maks": null,
