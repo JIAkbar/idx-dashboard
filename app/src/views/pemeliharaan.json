@@ -1,16 +1,16 @@
 {
  "ihsg": {
-  "tanggal": "2026-12-21",
-  "close": 5191.832,
-  "hari_pct": 0.01,
-  "lima_pct": 0.41,
-  "duapuluh_pct": -0.46,
+  "tanggal": "2026-12-22",
+  "close": 5186.45,
+  "hari_pct": -0.1,
+  "lima_pct": 1.29,
+  "duapuluh_pct": -1.05,
   "puncak": 9174.474,
   "puncak_tanggal": "2026-01-20",
-  "dari_puncak_pct": -43.4,
-  "sma20": 5272.02,
-  "sma50": 5264.15,
-  "sma200": 6257.78
+  "dari_puncak_pct": -43.5,
+  "sma20": 5269.26,
+  "sma50": 5249.36,
+  "sma200": 6242.3
  },
  "jejak": [
   {
@@ -197,11 +197,11 @@
   "metode": "Pemilihan: peringkat serapan broker 10 hari (porsi tiga penampung terbesar terhadap nilai transaksi) atas emiten bernilai transaksi minimal Rp100 miliar yang harganya tidak naik lebih dari 3%; baru 327 dari 962 emiten punya data broker cukup. Peluang 5 hari bursa dihitung dari pola harga serupa di seluruh bursa; uji luar sampelnya belum lebih baik daripada angka dasar, jadi angka ini peta peluang, bukan sinyal."
  },
  "peluang": {
-  "tanggal": "2026-12-21",
+  "tanggal": "2026-12-22",
   "rezim": "bearish",
   "ihsg": {
-   "close": 5191.832,
-   "ma200": 6257.78
+   "close": 5186.45,
+   "ma200": 6242.3
   },
   "definisi": {
    "target_pct": 5.0,
@@ -209,14 +209,14 @@
    "hari": 20,
    "latih": "2015-01-01 s.d. 2022-12-01",
    "validasi": "2023-01-01 s.d. 2024-06-30",
-   "uji": "2024-07-01 s.d. 2026-11-23",
+   "uji": "2024-07-01 s.d. 2026-11-24",
    "nilai_min": 2000000000.0
   },
   "cakupan": {
-   "observasi": 538217,
+   "observasi": 538470,
    "emiten": 819,
    "sinyal_diuji": 18,
-   "emiten_hari_ini": 219
+   "emiten_hari_ini": 216
   },
   "sinyal": [
    {
@@ -683,48 +683,48 @@
    "bearish": [
     {
      "skor": 0,
-     "n": 65237,
-     "p": 0.4401,
+     "n": 65425,
+     "p": 0.4403,
      "ci": [
-      0.4363,
-      0.4439
+      0.4365,
+      0.4441
      ]
     },
     {
      "skor": 1,
-     "n": 17027,
-     "p": 0.434,
+     "n": 17092,
+     "p": 0.4339,
      "ci": [
-      0.4266,
-      0.4415
+      0.4265,
+      0.4414
      ]
     }
    ],
    "bearish_jebakan": [
     {
      "jebakan": 0,
-     "n": 59431,
-     "p": 0.4469,
+     "n": 59658,
+     "p": 0.4471,
      "ci": [
-      0.4429,
-      0.4509
+      0.4431,
+      0.4511
      ]
     },
     {
      "jebakan": 1,
-     "n": 16071,
-     "p": 0.4157,
+     "n": 16088,
+     "p": 0.4156,
      "ci": [
-      0.4081,
-      0.4233
+      0.408,
+      0.4232
      ]
     },
     {
      "jebakan": "2+",
-     "n": 6762,
+     "n": 6771,
      "p": 0.423,
      "ci": [
-      0.4112,
+      0.4113,
       0.4348
      ]
     }
@@ -734,193 +734,193 @@
    "bullish": true,
    "bearish": false
   },
-  "jumlah_tanpa_jebakan": 182,
+  "jumlah_tanpa_jebakan": 176,
   "teratas": [
    {
     "kode": "BBCA",
     "harga": 5975.0,
-    "nilai20_m": 895.1,
+    "nilai20_m": 844.9,
     "sinyal": [],
     "jebakan": [],
-    "p": 0.4469,
+    "p": 0.4471,
     "ci": [
-     0.4429,
-     0.4509
+     0.4431,
+     0.4511
     ]
    },
    {
     "kode": "BBRI",
-    "harga": 3000.0,
-    "nilai20_m": 602.0,
+    "harga": 2970.0,
+    "nilai20_m": 587.6,
     "sinyal": [],
     "jebakan": [],
-    "p": 0.4469,
+    "p": 0.4471,
     "ci": [
-     0.4429,
-     0.4509
+     0.4431,
+     0.4511
     ]
    },
    {
     "kode": "BMRI",
-    "harga": 3950.0,
-    "nilai20_m": 502.4,
+    "harga": 3960.0,
+    "nilai20_m": 477.3,
     "sinyal": [],
     "jebakan": [],
-    "p": 0.4469,
+    "p": 0.4471,
     "ci": [
-     0.4429,
-     0.4509
-    ]
-   },
-   {
-    "kode": "BRMS",
-    "harga": 234.0,
-    "nilai20_m": 359.6,
-    "sinyal": [],
-    "jebakan": [],
-    "p": 0.4469,
-    "ci": [
-     0.4429,
-     0.4509
+     0.4431,
+     0.4511
     ]
    },
    {
     "kode": "BRPT",
-    "harga": 640.0,
-    "nilai20_m": 342.7,
+    "harga": 700.0,
+    "nilai20_m": 348.8,
     "sinyal": [],
     "jebakan": [],
-    "p": 0.4469,
+    "p": 0.4471,
     "ci": [
-     0.4429,
-     0.4509
+     0.4431,
+     0.4511
     ]
    },
    {
     "kode": "BUMI",
     "harga": 129.0,
-    "nilai20_m": 329.2,
+    "nilai20_m": 301.6,
     "sinyal": [],
     "jebakan": [],
-    "p": 0.4469,
+    "p": 0.4471,
     "ci": [
-     0.4429,
-     0.4509
+     0.4431,
+     0.4511
     ]
    },
    {
     "kode": "TLKM",
-    "harga": 2170.0,
-    "nilai20_m": 306.5,
+    "harga": 2160.0,
+    "nilai20_m": 288.3,
     "sinyal": [],
     "jebakan": [],
-    "p": 0.4469,
+    "p": 0.4471,
     "ci": [
-     0.4429,
-     0.4509
+     0.4431,
+     0.4511
     ]
    },
    {
     "kode": "ASII",
-    "harga": 5650.0,
-    "nilai20_m": 204.3,
+    "harga": 5600.0,
+    "nilai20_m": 196.9,
     "sinyal": [],
     "jebakan": [],
-    "p": 0.4469,
+    "p": 0.4471,
     "ci": [
-     0.4429,
-     0.4509
+     0.4431,
+     0.4511
     ]
    },
    {
     "kode": "DEWA",
-    "harga": 238.0,
-    "nilai20_m": 165.7,
+    "harga": 236.0,
+    "nilai20_m": 158.2,
     "sinyal": [],
     "jebakan": [],
-    "p": 0.4469,
+    "p": 0.4471,
     "ci": [
-     0.4429,
-     0.4509
+     0.4431,
+     0.4511
     ]
    },
    {
     "kode": "AADI",
-    "harga": 9150.0,
-    "nilai20_m": 148.1,
+    "harga": 9025.0,
+    "nilai20_m": 145.7,
     "sinyal": [],
     "jebakan": [],
-    "p": 0.4469,
+    "p": 0.4471,
     "ci": [
-     0.4429,
-     0.4509
+     0.4431,
+     0.4511
+    ]
+   },
+   {
+    "kode": "AMMN",
+    "harga": 3580.0,
+    "nilai20_m": 135.2,
+    "sinyal": [],
+    "jebakan": [],
+    "p": 0.4471,
+    "ci": [
+     0.4431,
+     0.4511
     ]
    },
    {
     "kode": "BREN",
-    "harga": 2860.0,
-    "nilai20_m": 118.1,
+    "harga": 2920.0,
+    "nilai20_m": 121.4,
     "sinyal": [],
     "jebakan": [],
-    "p": 0.4469,
+    "p": 0.4471,
     "ci": [
-     0.4429,
-     0.4509
+     0.4431,
+     0.4511
     ]
    },
    {
     "kode": "ANTM",
-    "harga": 2550.0,
-    "nilai20_m": 115.7,
+    "harga": 2530.0,
+    "nilai20_m": 111.9,
     "sinyal": [],
     "jebakan": [],
-    "p": 0.4469,
+    "p": 0.4471,
     "ci": [
-     0.4429,
-     0.4509
+     0.4431,
+     0.4511
     ]
    },
    {
     "kode": "TPIA",
-    "harga": 1260.0,
-    "nilai20_m": 115.5,
+    "harga": 1295.0,
+    "nilai20_m": 109.6,
     "sinyal": [],
     "jebakan": [],
-    "p": 0.4469,
+    "p": 0.4471,
     "ci": [
-     0.4429,
-     0.4509
+     0.4431,
+     0.4511
     ]
    },
    {
     "kode": "GOTO",
     "harga": 24.0,
-    "nilai20_m": 110.0,
+    "nilai20_m": 108.3,
     "sinyal": [],
     "jebakan": [],
-    "p": 0.4469,
+    "p": 0.4471,
     "ci": [
-     0.4429,
-     0.4509
+     0.4431,
+     0.4511
     ]
    },
    {
     "kode": "TINS",
-    "harga": 2870.0,
-    "nilai20_m": 99.8,
+    "harga": 2800.0,
+    "nilai20_m": 94.6,
     "sinyal": [],
     "jebakan": [],
-    "p": 0.4469,
+    "p": 0.4471,
     "ci": [
-     0.4429,
-     0.4509
+     0.4431,
+     0.4511
     ]
    }
   ],
   "hindari": [
    {
     "kode": "GULA",
-    "harga": 855.0,
+    "harga": 865.0,
     "jebakan": [
      "formasi_ma",
      "dekat_puncak",
@@ -930,18 +930,28 @@
     "p": 0.423
    },
    {
-    "kode": "AALI",
-    "harga": 9375.0,
+    "kode": "IDEA",
+    "harga": 545.0,
     "jebakan": [
      "formasi_ma",
      "dekat_puncak",
-     "palu_support"
+     "puncak_95"
     ],
     "p": 0.423
    },
    {
-    "kode": "INDF",
-    "harga": 7275.0,
+    "kode": "MPMX",
+    "harga": 1065.0,
+    "jebakan": [
+     "formasi_ma",
+     "dekat_puncak",
+     "sempit"
+    ],
+    "p": 0.423
+   },
+   {
+    "kode": "POLA",
+    "harga": 152.0,
     "jebakan": [
      "formasi_ma",
      "dekat_puncak",
@@ -960,7 +970,7 @@
    },
    {
     "kode": "BTPS",
-    "harga": 1070.0,
+    "harga": 1075.0,
     "jebakan": [
      "formasi_ma",
      "sempit"
@@ -969,7 +979,7 @@
    },
    {
     "kode": "DEWI",
-    "harga": 292.0,
+    "harga": 288.0,
     "jebakan": [
      "formasi_ma",
      "dekat_puncak"
@@ -978,7 +988,7 @@
    },
    {
     "kode": "DGNS",
-    "harga": 334.0,
+    "harga": 332.0,
     "jebakan": [
      "formasi_ma",
      "sempit"
@@ -986,17 +996,35 @@
     "p": 0.423
    },
    {
-    "kode": "IDEA",
-    "harga": 496.0,
+    "kode": "DKFT",
+    "harga": 715.0,
+    "jebakan": [
+     "formasi_ma",
+     "sempit"
+    ],
+    "p": 0.423
+   },
+   {
+    "kode": "INDF",
+    "harga": 7250.0,
     "jebakan": [
      "formasi_ma",
      "dekat_puncak"
+    ],
+    "p": 0.423
+   },
+   {
+    "kode": "INTP",
+    "harga": 5975.0,
+    "jebakan": [
+     "formasi_ma",
+     "sempit"
     ],
     "p": 0.423
    },
    {
     "kode": "MKAP",
-    "harga": 1190.0,
+    "harga": 1180.0,
     "jebakan": [
      "formasi_ma",
      "dekat_puncak"
@@ -1004,20 +1032,11 @@
     "p": 0.423
    },
    {
-    "kode": "MPMX",
-    "harga": 1060.0,
+    "kode": "UNIQ",
+    "harga": 184.0,
     "jebakan": [
      "formasi_ma",
-     "dekat_puncak"
-    ],
-    "p": 0.423
-   },
-   {
-    "kode": "POLA",
-    "harga": 143.0,
-    "jebakan": [
-     "formasi_ma",
-     "dekat_puncak"
+     "sempit"
     ],
     "p": 0.423
    },
@@ -1033,8 +1052,23 @@
   ],
   "siaga_bullish": [
    {
+    "kode": "NASI",
+    "harga": 188.0,
+    "sinyal": [
+     "formasi_ma",
+     "adx_naik",
+     "asing_20",
+     "kuat_relatif",
+     "pembalikan_xs",
+     "momentum_12_1"
+    ],
+    "jebakan_kini": [
+     "formasi_ma"
+    ]
+   },
+   {
     "kode": "HRME",
-    "harga": 42.0,
+    "harga": 40.0,
     "sinyal": [
      "jatuh_dalam",
      "adx_naik",
@@ -1043,63 +1077,6 @@
      "momentum_12_1"
     ],
     "jebakan_kini": []
-   },
-   {
-    "kode": "MANG",
-    "harga": 64.0,
-    "sinyal": [
-     "formasi_ma",
-     "adx_naik",
-     "asing_20",
-     "kuat_relatif",
-     "pembalikan_xs"
-    ],
-    "jebakan_kini": [
-     "formasi_ma"
-    ]
-   },
-   {
-    "kode": "NASI",
-    "harga": 197.0,
-    "sinyal": [
-     "formasi_ma",
-     "adx_naik",
-     "asing_20",
-     "kuat_relatif",
-     "momentum_12_1"
-    ],
-    "jebakan_kini": [
-     "formasi_ma"
-    ]
-   },
-   {
-    "kode": "PCAR",
-    "harga": 75.0,
-    "sinyal": [
-     "formasi_ma",
-     "adx_naik",
-     "asing_20",
-     "kuat_relatif",
-     "momentum_12_1"
-    ],
-    "jebakan_kini": [
-     "formasi_ma"
-    ]
-   },
-   {
-    "kode": "POLA",
-    "harga": 143.0,
-    "sinyal": [
-     "formasi_ma",
-     "adx_naik",
-     "asing_20",
-     "kuat_relatif",
-     "momentum_12_1"
-    ],
-    "jebakan_kini": [
-     "formasi_ma",
-     "dekat_puncak"
-    ]
    },
    {
     "kode": "VOKS",
@@ -1117,8 +1094,24 @@
     ]
    },
    {
+    "kode": "POLA",
+    "harga": 152.0,
+    "sinyal": [
+     "formasi_ma",
+     "adx_naik",
+     "asing_20",
+     "kuat_relatif",
+     "momentum_12_1"
+    ],
+    "jebakan_kini": [
+     "formasi_ma",
+     "dekat_puncak",
+     "puncak_95"
+    ]
+   },
+   {
     "kode": "GULA",
-    "harga": 855.0,
+    "harga": 865.0,
     "sinyal": [
      "formasi_ma",
      "adx_naik",
@@ -1134,8 +1127,19 @@
     ]
    },
    {
+    "kode": "BIKE",
+    "harga": 4080.0,
+    "sinyal": [
+     "jatuh_dalam",
+     "adx_naik",
+     "pembalikan_xs",
+     "momentum_12_1"
+    ],
+    "jebakan_kini": []
+   },
+   {
     "kode": "KDTN",
-    "harga": 320.0,
+    "harga": 298.0,
     "sinyal": [
      "adx_naik",
      "asing_20",
@@ -1145,8 +1149,8 @@
     "jebakan_kini": []
    },
    {
-    "kode": "MPXL",
-    "harga": 216.0,
+    "kode": "SQMI",
+    "harga": 47.0,
     "sinyal": [
      "jatuh_dalam",
      "asing_20",
@@ -1156,15 +1160,30 @@
     "jebakan_kini": []
    },
    {
-    "kode": "SMIL",
-    "harga": 266.0,
+    "kode": "AYAM",
+    "harga": 560.0,
     "sinyal": [
-     "jatuh_dalam",
+     "formasi_ma",
+     "adx_naik",
      "asing_20",
-     "pembalikan_xs",
      "momentum_12_1"
     ],
-    "jebakan_kini": []
+    "jebakan_kini": [
+     "formasi_ma"
+    ]
+   },
+   {
+    "kode": "PCAR",
+    "harga": 73.0,
+    "sinyal": [
+     "formasi_ma",
+     "adx_naik",
+     "asing_20",
+     "momentum_12_1"
+    ],
+    "jebakan_kini": [
+     "formasi_ma"
+    ]
    }
   ],
   "nama_sinyal": {
