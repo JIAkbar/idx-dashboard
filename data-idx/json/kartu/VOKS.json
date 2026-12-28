@@ -1,16 +1,16 @@
 {
  "kode": "VOKS",
- "tgl": "2026-12-10",
- "harga": 675.0,
- "prev": 585.0,
- "chg": 15.384615384615374,
- "n": 6027,
+ "tgl": "2026-12-28",
+ "harga": 630.0,
+ "prev": 675.0,
+ "chg": -6.666666666666665,
+ "n": 6037,
  "mulai": "2002-03-19",
- "ma20": 441.0,
- "ma50": 309.24,
- "ma200": 242.045,
- "atr": 70.25831230651548,
- "atr_pct": 10.408638860224515,
+ "ma20": 607.25,
+ "ma50": 392.66,
+ "ma200": 264.27,
+ "atr": 36.6993301476619,
+ "atr_pct": 5.825290499628872,
  "support": [
   {
    "level": 404.0,
@@ -20,36 +20,77 @@
    "harga": 404
   },
   {
-   "level": 204.0,
-   "sentuhan": 42,
+   "level": 204.34146341463415,
+   "sentuhan": 41,
    "terakhir": "2026-11-04",
    "dalam_atr": false,
    "harga": 204
   }
  ],
- "resistance": [],
+ "resistance": [
+  {
+   "level": 715.0,
+   "sentuhan": 1,
+   "terakhir": "2026-12-10",
+   "dalam_atr": false,
+   "harga": 715
+  }
+ ],
  "stop": 404,
  "stop_asal": "klaster",
- "stop_pct": 40.14814814814815,
+ "stop_pct": 35.87301587301587,
  "er": 0.2,
- "er_persentil": 24.59546925566343,
- "er_n_populasi": 309,
- "likuiditas_median20": 2387715750.0,
+ "er_persentil": 25.32894736842105,
+ "er_n_populasi": 304,
+ "likuiditas_median20": 93410800.0,
  "kualitas": {
   "riwayat": "cukup",
-  "likuiditas": "cukup",
-  "lilin": 6027,
-  "nilai20": 2387715750.0
+  "likuiditas": "tipis",
+  "lilin": 6037,
+  "nilai20": 93410800.0
  },
- "beku": 9,
- "beku_sejak": "2026-12-10",
- "dihitung": "2026-12-10",
- "rsi": 78.8278911577473,
+ "beku": 0,
+ "beku_sejak": null,
+ "dihitung": "2026-12-28",
+ "rsi": 65.43161595154638,
  "stochrsi": [
-  74.36955537536528,
-  73.67142133751459
+  66.66666666666667,
+  88.8888888888889
  ],
- "target": [],
+ "target": [
+  {
+   "harga": 715,
+   "pct": 13.492063492063492,
+   "sentuhan": 1,
+   "terakhir": "2026-12-10",
+   "fp": {
+    "n": 6016,
+    "n_efektif": 301,
+    "kena": 2246,
+    "stop": 136,
+    "lewat": 3634,
+    "p_kena": 37.33377659574468,
+    "p_stop": 2.2606382978723407,
+    "median_hari": 7.0,
+    "q1": 3,
+    "q3": 12,
+    "harapan": 4.226137706855792
+   },
+   "fp60": {
+    "n": 5976,
+    "n_efektif": 100,
+    "kena": 3536,
+    "stop": 396,
+    "lewat": 2044,
+    "p_kena": 59.17001338688086,
+    "p_stop": 6.626506024096386,
+    "median_hari": 14.0,
+    "q1": 5,
+    "q3": 30,
+    "harapan": 5.606128216569983
+   }
+  }
+ ],
  "musiman": {
   "n": 25,
   "naik": 17,
@@ -74,11 +115,11 @@
  },
  "fundamental": {
   "name": "PT Voksel Electric Tbk",
-  "updated": "2026-12-19 02:23",
-  "harga_pada": "2026-12-10",
+  "updated": "2026-12-26 03:10",
+  "harga_pada": "2026-12-28",
   "pe": null,
   "pb": 4.7308,
-  "pbv": 4.730766804734972,
+  "pbv": 4.415382351085974,
   "eps": -53.017,
   "roe": -0.05822,
   "der": 178.424,
@@ -104,69 +145,69 @@
    "frekuensi": "kali"
   },
   "mulai": "2020-01-02",
-  "akhir": "2026-12-23",
-  "n_total": 1683,
+  "akhir": "2026-12-28",
+  "n_total": 1684,
   "periode": {
    "5": {
     "n": 5,
-    "beli": 0,
+    "beli": 100,
     "jual": 0,
-    "net": 0,
-    "porsi_beli_pct": null,
-    "porsi_jual_pct": null
+    "net": 100,
+    "porsi_beli_pct": 0.11560693641618498,
+    "porsi_jual_pct": 0.0
    },
    "20": {
     "n": 20,
-    "beli": 7101700,
-    "jual": 6784700,
-    "net": 317000,
-    "porsi_beli_pct": 8.908047058351302,
-    "porsi_jual_pct": 8.51041678426237
+    "beli": 5987500,
+    "jual": 5670700,
+    "net": 316800,
+    "porsi_beli_pct": 9.4757365753145,
+    "porsi_jual_pct": 8.974373177058194
    }
   },
   "isian_stockbit": []
  },
- "ma5": 597.0,
- "ma100": 273.7,
- "ma150": 250.4,
+ "ma5": 666.0,
+ "ma100": 320.65,
+ "ma150": 280.4866666666667,
  "bb20": {
-  "mid": 441.0,
-  "atas": 694.8613794967639,
-  "bawah": 187.13862050323607
+  "mid": 607.25,
+  "atas": 765.8600564277058,
+  "bawah": 448.6399435722942
  },
- "posisi_bb": 0.9218,
+ "posisi_bb": 0.1434,
  "ichimoku": {
-  "tenkan": 559.5,
-  "kijun": 453.0,
-  "senkou_a": 506.25,
+  "tenkan": 652.5,
+  "kijun": 477.5,
+  "senkou_a": 565.0,
   "senkou_b": 450.5,
   "di_atas_kumo": true
  },
  "regresi60": {
-  "kemiringan": 4.700583495415393,
-  "tengah": 441.03387978142075,
-  "posisi": 2.4728
+  "kemiringan": 9.144512364545706,
+  "tengah": 639.2131147540983,
+  "posisi": -0.1006
  },
- "freq": 5632,
- "ukuran_order": 20.4009,
- "peringkat_value": 1,
- "peringkat_volume": 1,
- "peringkat_freq": 1,
- "porsi_asing": 0.1404,
- "net_asing_rp": 124347000,
- "label_fd": "F 14% : D 86%",
- "tiket_avg": 1363398.62,
- "tiket_avg_med60": 738752.63,
- "tiket_lonjakan": 1.8455,
- "asing_net_5h": 175586000,
- "asing_net_20h": 127044900,
+ "freq": 87,
+ "ukuran_order": 9.9425,
+ "peringkat_value": 583,
+ "peringkat_volume": 658,
+ "peringkat_freq": 591,
+ "porsi_asing": 0.0006,
+ "net_asing_rp": 63000,
+ "label_fd": "F 0% : D 100%",
+ "tiket_avg": 626379.31,
+ "tiket_avg_med60": 712303.88,
+ "tiket_lonjakan": 0.8794,
+ "asing_net_5h": 63000,
+ "asing_net_20h": 149924500,
  "asing_streak": 1,
- "tiket_broker_maks": 6300000.0,
- "broker_tiket_maks_kode": "ZP",
- "bval_maks": 2960162000.0,
- "nego_blok_rp": 0.0,
+ "tiket_broker_maks": null,
+ "broker_tiket_maks_kode": null,
+ "bval_maks": null,
+ "nego_blok_rp": null,
  "nego_broker_maks_kode": null,
- "top3_pct": 127.49,
- "number_broker_buysell": -3,
- "label_accdist": "Acc"
+ "top3_pct": null,
+ "number_broker_buysell": null,
+ "label_accdist": null
 }
