@@ -1,7 +1,7 @@
 /**
  * Tingkat likuiditas — filter bertingkat untuk Screener & Kartu Analisa
  * (Johan 22 Agu 2026: "penting juga kedepannya ada filter likuidtas").
- * Riset acuan lengkap: `docs/likuiditas-acuan.md`.
+ * Riset acuan lengkap: `docs/data/likuiditas-acuan.md`.
  *
  * IDX sendiri TIDAK memakai ambang rupiah tetap untuk semesta indeks
  * utamanya (IDX80/LQ45/IDX30) — syaratnya PERINGKAT RELATIF: 150 saham

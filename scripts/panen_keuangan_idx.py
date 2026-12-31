@@ -38,7 +38,7 @@ dari 949 emiten; CDIA -- kasus yang memicu semua ini -- justru kosong.
 
 CARA KERJA
 ----------
-1. `GetFinancialReport` (docs/sumber-fundamental-idx.md #6.1) sekali panggil
+1. `GetFinancialReport` (docs/data/sumber-fundamental-idx.md #6.1) sekali panggil
    dengan `kodeEmiten` kosong mengembalikan seluruh emiten untuk satu
    (year, periode) -- jauh lebih murah daripada memanggil per emiten.
 2. Unduh lampiran `FinancialStatement-*.xlsx`, parse LANGSUNG DARI MEMORI
@@ -89,8 +89,8 @@ BATASAN YANG DISADARI (baca sebelum menambah periode)
 
 TIDAK BOLEH DIJALANKAN DARI GITHUB ACTIONS / RUNNER DATACENTER -- endpoint
 IDX menjawab 403 dari sana, terverifikasi 16 Agu 2026
-(docs/sumber-fundamental-idx.md). Hanya jalan dari IP rumahan
-(JALANKAN_OTOMATIS.bat / manual).
+(docs/data/sumber-fundamental-idx.md). Hanya jalan dari IP rumahan
+(scripts/jalankan/JALANKAN_OTOMATIS.bat / manual).
 
 PAKAI
 -----

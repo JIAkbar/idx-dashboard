@@ -197,7 +197,7 @@ export function labelAsal(asal: AsalAngka): string {
 /**
  * B1: satukan data-idx/json/keuangan_idx/{TICKER}.json (laporan resmi bursa,
  * XBRL) dengan data-idx/json/keuangan/{TICKER}.json (yfinance) — dua sumber
- * per-periode BERBEDA MAKNA di kunci yang sama, lihat docs/sumber-fundamental-idx.md
+ * per-periode BERBEDA MAKNA di kunci yang sama, lihat docs/data/sumber-fundamental-idx.md
  * bagian JEBAKAN:
  * - `tahunan`: setahun penuh di kedua sumber → aman, gabung langsung.
  * - `kuartal`: yfinance sudah DISKRET (Apr-Jun), IDX interim KUMULATIF sejak

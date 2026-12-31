@@ -6,7 +6,7 @@ Dari sesi AI Skill (Fable), 25 Agu 2026 — PENGANTAR & PEMBAGIAN KERJA untuk 6 
 2. **Eksekusi ber-spec DIDELEGASIKAN ke Agent `model: "sonnet"` eksplisit** — semua spek ini sengaja ditulis tajam (rumus, kolom, ambang, nilai acuan regresi) supaya sonnet cukup. Rumus: model tertinggi berpikir & memutuskan → sonnet mengerjakan yang sudah diputuskan → model tertinggi mereview.
 3. **JANGAN biarkan Agent tanpa override model** — inherit dari sesi Fable = semua subagent jalan di model termahal (insiden PAPAN 14 Agu: ±16 subagent × ±3 jt token). Setiap panggilan Agent sebut modelnya; sebut pilihan model di laporan supaya bisa diaudit.
 4. **Yang TIDAK boleh didelegasikan ke agent paralel**: berkas yang disentuh banyak paket sekaligus (`presetScreener.ts`, `kartu_analisa.py`, registry rute/menu) — kerjakan serial di main loop; dan APA PUN yang menyentuh panen/token Stockbit (runner, `.env.local`, `token_segar()`) — main loop saja, jangan agent.
-5. Aturan tetap: jangan push git; jangan sentuh `docs/backlog-edisi.md`; data hari berjalan jangan ditulis ke `_arsip-mentah`; uji 2 viewport (1920×1080 + 412×915) + tema terang/gelap; `docs/jejak-permintaan.md` per tugas; peta halaman → sumber di `docs/referensi_idx-statistik.md` + HTML dibangun ulang.
+5. Aturan tetap: jangan push git; jangan sentuh `docs/edisi/backlog-edisi.md`; data hari berjalan jangan ditulis ke `_arsip-mentah`; uji 2 viewport (1920×1080 + 412×915) + tema terang/gelap; `docs/jejak-permintaan.md` per tugas; peta halaman → sumber di `docs/referensi_idx-statistik.md` + HTML dibangun ulang.
 
 # Isi 6 paket
 

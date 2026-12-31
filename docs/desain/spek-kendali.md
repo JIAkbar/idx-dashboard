@@ -77,7 +77,7 @@ bulat penuh — dua chip bersebelahan, dua bentuk berbeda, tanpa alasan.
 
 Inventarisasi SETIAP kendali di seluruh halaman publik + admin, dengan
 `file:baris`, lalu kelompokkan mana yang sebenarnya satu jenis. Keluarannya
-`docs/audit-kendali.md`. Tanpa ini, penyeragaman jadi tebak-tebakan dan pasti
+`docs/desain/audit-kendali.md`. Tanpa ini, penyeragaman jadi tebak-tebakan dan pasti
 ada yang tertinggal.
 
 ### Tahap 2 — Komponen kanonis

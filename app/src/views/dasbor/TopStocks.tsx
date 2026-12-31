@@ -19,7 +19,7 @@ const RingkasKanvas = lazy(() => import('../baru/L2Peringkat'))
 /**
  * Reset tombol judul kolom ke tampilan teks polos — padanan `button{font:
  * inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0}`
- * (docs/design-lantai-bursa-reimagined.html:55). Aturan itu ada di "BASE" milik
+ * (docs/desain/design-lantai-bursa-reimagined.html:55). Aturan itu ada di "BASE" milik
  * artifact tapi TIDAK ikut disalin ke lantai.css (komentar lantai.css bilang
  * "sudah ditangani di luar .lantai", nyatanya belum — dasbor.css juga tidak
  * punya reset button global). Ditaruh inline di sini, bukan di lantai.css,
@@ -53,7 +53,7 @@ function thSort<T extends object>(s: UrutState<T>, k: keyof T, label: string, ka
 
 /**
  * Panel "Top Stocks" — port buildStocksPanel() index_live.html baris 2839-2916,
- * bergaya papan "Lantai Bursa" (docs/design-lantai-bursa-reimagined.html
+ * bergaya papan "Lantai Bursa" (docs/desain/design-lantai-bursa-reimagined.html
  * baris 497-557).
  *
  * Enam blok dan urutannya beku — hanya lapisan tampilan yang berubah: Top 10

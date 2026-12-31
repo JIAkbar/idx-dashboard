@@ -22,7 +22,7 @@
    - `smart_ritel`: sisanya yang konsisten arah tapi kecil.
 5. **`gaya_broker` (label perilaku per jendela)**: `akumulasi` (net>0, konsistensi tinggi) · `distribusi` (net<0, konsistensi tinggi) · `flip_beli`/`flip_jual` (tanda net 20 hari terakhir berlawanan dgn 120 hari) · `scalper` (directionality rendah) · `campuran`. Ambang konsistensi dari distribusi (median), dicetak.
 6. Keluaran: `data-idx/json/kategori_broker.json` = `{dibangun, jendela:{mulai,akhir,n_hari}, kalibrasi:{...}, broker:{KODE:{kategori, gaya, share, directionality, konsistensi, net_nilai, gross_nilai, z_vol_terakhir}}}`. Satu berkas, dibaca semua halaman.
-7. Swauji + idempoten. Daftarkan ke `docs/status-panen.md` (turunan, manual "Panen Lagi", disebut juga di langkah [E] task buka-laptop — TIDAK ditambahkan ke bat pada spek ini; cukup manual dulu).
+7. Swauji + idempoten. Daftarkan ke `docs/panen/status-panen.md` (turunan, manual "Panen Lagi", disebut juga di langkah [E] task buka-laptop — TIDAK ditambahkan ke bat pada spek ini; cukup manual dulu).
 
 **Lib TS `app/src/lib/dasbor/kategoriBroker.ts`**: tipe + loader (pola `muatSektor`-like, TTL) + `LABEL_KATEGORI`/`LABEL_GAYA` (satu rumah ejaan, aturan #170). Uji vitest parse bentuk.
 

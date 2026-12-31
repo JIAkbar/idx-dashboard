@@ -2045,7 +2045,7 @@ export function cariMusiman(lilin: LilinData[], hari: number): TemuanMusiman | n
 
 /* ------------------------------------------------------------------ *
  * Pola: Wyckoff Phase (`wyckoff`). Johan 20 Agu 2026: "Wyckoff Phase &
- * Harmonic ... di SPLE ada itu". Spek mengikatnya `docs/spek-indikator.md`
+ * Harmonic ... di SPLE ada itu". Spek mengikatnya `docs/desain/spek-indikator.md`
  * Grup 3 — enam fase dengan urutan yang sudah ditetapkan di sana:
  * Akumulasi → Markup Awal → Markup → Konsolidasi → Markdown Awal → Markdown.
  *
@@ -2257,7 +2257,7 @@ export function cariWyckoff(
 }
 
 /* ------------------------------------------------------------------ *
- * Pola: Harmonic Pattern (`harmonik`). Spek `docs/spek-indikator.md` Grup 4 —
+ * Pola: Harmonic Pattern (`harmonik`). Spek `docs/desain/spek-indikator.md` Grup 4 —
  * ditiru dari SPLE dengan DUA koreksi yang sudah diputuskan dan tidak boleh
  * dibatalkan diam-diam:
  *

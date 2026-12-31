@@ -4,7 +4,7 @@ import { IkonMenu } from './IkonMenu'
  * Tombol ikon kecil (tutup/hapus/ubah/salin/info) — satu bentuk untuk seluruh
  * aplikasi (#170).
  *
- * Audit `docs/audit-kendali.md` §3.1.4 menemukan SEMBILAN kelas berbeda untuk
+ * Audit `docs/desain/audit-kendali.md` §3.1.4 menemukan SEMBILAN kelas berbeda untuk
  * tugas yang sama, rentang 14px sampai 32px, nol yang mencapai 44px. Dua di
  * antaranya ada di halaman yang sama dan tetap berbeda satu sama lain
  * (Bulletin: `.blt-cari-x` 24px vs `.blt-modal-x` 32px).

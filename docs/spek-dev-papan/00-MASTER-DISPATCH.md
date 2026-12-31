@@ -7,7 +7,7 @@
 ## ⚠️ Aturan tetap (tidak boleh dilanggar)
 - **Model sesi Papan: Fable** (orkestrator/pembaca spek/reviewer). **Eksekusi ber-spec WAJIB didelegasikan ke Agent `model: "sonnet"` eksplisit** — jangan biarkan agent inherit Fable (insiden PAPAN 14 Agu: 16 subagent × 3jt token). Sebut model tiap panggilan Agent di laporan.
 - **Serial di main loop (jangan agent paralel)**: berkas lintas-paket (`presetScreener.ts`, registry rute/menu, `kartu_analisa.py`), dan APA PUN yang menyentuh panen/token Stockbit (runner, `.env.local`, `token_segar()`).
-- Jangan push git. Jangan sentuh `docs/backlog-edisi.md`. Data hari berjalan JANGAN ditulis ke `_arsip-mentah`. Berkas NET tidak dibaca halaman.
+- Jangan push git. Jangan sentuh `docs/edisi/backlog-edisi.md`. Data hari berjalan JANGAN ditulis ke `_arsip-mentah`. Berkas NET tidak dibaca halaman.
 - **Substrat dikunci**: pakai/kembangkan komponen chart/kanvas/tabel/dropdown/modal PAPAN yang SUDAH ADA. DILARANG menambah library chart/UI baru (lightweight-charts, TradingView embed, dll) tanpa keputusan Johan tertulis. (Insiden Whales Papan.)
 - **Kriteria Terima 6 butir** (`pengantar_pembagian_kerja.md` §Kriteria Terima) berlaku untuk SETIAP halaman: (1) substrat dikunci; (2) verifikasi visual di browser (screenshot 2 viewport 1920+412 + tema terang/gelap, dibandingkan artifact/mockup); (3) interaktivitas diklik nyata via chrome-devtools; (4) angka dicocokkan ke arsip (nilai acuan regresi di tiap spek wajib diuji); (5) default state di-assert; (6) laporan wajib bawa bukti per butir. "Selesai" tanpa lulus semua butir = TIDAK selesai.
 - Tiap tugas: `docs/jejak-permintaan.md` (Papan Pekerjaan 10 kolom) + peta halaman→sumber di referensi + HTML dibangun ulang.

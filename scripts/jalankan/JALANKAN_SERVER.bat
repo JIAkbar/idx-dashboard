@@ -1,7 +1,7 @@
 @echo off
 REM Server lokal untuk menguji dashboard. Path relatif ke lokasi file ini,
 REM jadi tetap jalan walau folder proyek dipindahkan.
-cd /d "%~dp0"
+cd /d "%~dp0..\..\"
 
 echo ============================================
 echo   IDX Market Intelligence - Server Lokal

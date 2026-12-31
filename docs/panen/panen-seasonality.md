@@ -1,6 +1,6 @@
 # Panen harga bulanan seluruh emiten — laporan
 
-Dibuat 15 Agustus 2026. Skrip: [`scripts/panen_seasonality.py`](../scripts/panen_seasonality.py).
+Dibuat 15 Agustus 2026. Skrip: [`scripts/panen_seasonality.py`](../../scripts/panen_seasonality.py).
 Keluaran: `data-idx/json/seasonality/harga_bulanan.json`.
 
 ## ⚠️ Datanya BUKAN sejak IPO

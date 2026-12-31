@@ -29,4 +29,4 @@ Keputusan Johan: 100 emiten pelapor USD (termasuk BUMI, TPIA) yang sekarang dile
 - Tambah baris `docs/jejak-permintaan.md` (10 kolom) per tugas; perbarui peta halaman → sumber di `docs/referensi_idx-statistik.md` (dua halaman baru + berkas yang dibacanya + kurs), bangun ulang HTML: `python "C:/1-Johan/10. Pengembangan/AI Skill/00 - Dokumentasi/build_html.py" --proyek docs/referensi_idx-statistik.md`.
 - Catatan cakupan yang bukan bagian tugas ini (jangan dikerjakan diam-diam): broker 2017–2019 untuk 27 emiten lama (mis. BUMI) baru 3 varian (reguler, asing, nego) — 9 varian lain belum dipanen; runner 2026 belum selesai.
 
-Jangan push git, jangan sentuh `docs/backlog-edisi.md`, jangan ganti sumber/jahit angka tanpa keputusan Johan.
+Jangan push git, jangan sentuh `docs/edisi/backlog-edisi.md`, jangan ganti sumber/jahit angka tanpa keputusan Johan.

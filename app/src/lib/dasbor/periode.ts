@@ -44,9 +44,9 @@ export interface RentangTanggal {
 }
 
 /**
- * Kosakata waktu tunggal (#170, prinsip 4 `docs/spek-kendali.md`).
+ * Kosakata waktu tunggal (#170, prinsip 4 `docs/desain/spek-kendali.md`).
  *
- * Audit `docs/audit-kendali.md` §3.2 menemukan tiga cara menulis hal yang
+ * Audit `docs/desain/audit-kendali.md` §3.2 menemukan tiga cara menulis hal yang
  * sama — "1 Tahun" di Broker Summary, "1T" di Indeks Dunia, "1 thn" di
  * Seasonality — dan Seasonality memakai "20 thn" sementara Indeks Dunia
  * memakai "10T" untuk maksud yang sama persis.

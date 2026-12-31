@@ -1,4 +1,4 @@
-"""Tanggal target panen broker yang HARI-TUNTAS — dipakai JALANKAN_BUKA_LAPTOP.bat.
+"""Tanggal target panen broker yang HARI-TUNTAS — dipakai scripts/jalankan/JALANKAN_BUKA_LAPTOP.bat.
 
 Dulu logika ini satu-baris python di dalam `for /f` bat, dan karakter `<`
 di `(kini.hour,kini.minute)<(16,30)` ditelan parser cmd sebagai redirection

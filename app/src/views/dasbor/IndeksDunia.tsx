@@ -386,7 +386,7 @@ function IhsgYtdChart({ dates }: { dates: TanggalIndex[] }) {
 /**
  * Panel "Indeks Dunia" — port buildWorldPanel() index_live.html baris
  * 2740-2836, bergaya papan "Lantai Bursa"
- * (docs/design-lantai-bursa-reimagined.html baris 368-493).
+ * (docs/desain/design-lantai-bursa-reimagined.html baris 368-493).
  *
  * Blok dan urutannya beku; yang berubah hanya lapisan tampilan. Dua
  * pengecualian yang tertulis eksplisit di rencana: papan flap IHSG di kepala

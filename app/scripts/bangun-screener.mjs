@@ -45,7 +45,7 @@ const LIKUIDITAS_N = 20
 /** Median, BUKAN rata-rata: satu hari crossing raksasa (mis. DSSA Rp1,42 T
  *  di pasar negosiasi, 19 Agu 2026) menaikkan rata-rata sebulan tanpa
  *  membuat sahamnya benar-benar mudah dijual keesokan harinya — lihat
- *  docs/likuiditas-acuan.md. */
+ *  docs/data/likuiditas-acuan.md. */
 function median(arr) {
   if (arr.length === 0) return null
   const s = [...arr].sort((a, b) => a - b)
@@ -86,7 +86,7 @@ const sektorByKode = new Map(
 // dua sumber untuk definisi yang sama = dua angka "streak" yang diam-diam
 // beda, persis jebakan "dua konvensi" yang sudah pernah kejadian di sini).
 // kartu_analisa.py --semua --tulis WAJIB jalan sebelum skrip ini — sudah
-// begitu di pipeline harian (docs/status-panen.md baris OHLC harian).
+// begitu di pipeline harian (docs/panen/status-panen.md baris OHLC harian).
 const kartuRingkas = bacaJson(join(DIR_KARTU, 'ringkas.json'))
 const streakByKode = new Map(
   (kartuRingkas?.emiten ?? []).map((e) => [e.kode, e.asing_streak ?? null]),

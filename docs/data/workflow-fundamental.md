@@ -1,7 +1,7 @@
 # Workflow pekerjaan — fundamental, bedah emiten, dan sisa temuan riset
 
 Disusun 16 Agustus 2026 setelah riset SPLE (`docs/riset/sple/`) dan uji
-endpoint IDX (`docs/sumber-fundamental-idx.md`).
+endpoint IDX (`docs/data/sumber-fundamental-idx.md`).
 
 Aturan main dokumen ini:
 
@@ -267,7 +267,7 @@ degradasi sopan (bukan "—" telanjang) untuk yang tidak, dua viewport lolos.
 Baru **setelah** A0–A2 jalan, supaya halaman sudah ada tempat menampungnya.
 
 **Kerjakan**: `scripts/panen_lapkeu_idx.py` mengikuti runbook §6
-`docs/sumber-fundamental-idx.md`.
+`docs/data/sumber-fundamental-idx.md`.
 
 1. Ambil daftar per periode (`GetFinancialReport`, 778 emiten TW2 2026).
 2. Unduh `.xlsx` tiap emiten — jeda acak, backoff, **hanya dari IP rumahan**.

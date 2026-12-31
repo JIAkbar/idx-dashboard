@@ -12,7 +12,7 @@
  *
  * Satuan: lot (1 lot = 100 lembar), rupiah penuh, harga rata-rata rupiah.
  * Data yang ada HANYA pasar reguler, semua investor. Asing/nego belum dipanen
- * (lihat docs/desain-broker-summary.md) — jangan menurunkannya dari sini.
+ * (lihat docs/desain/desain-broker-summary.md) — jangan menurunkannya dari sini.
  */
 
 import { urlData } from './baseData'

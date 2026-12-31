@@ -62,7 +62,7 @@ Kesepuluh saham pilihan Johan terukur **±19.900 bar masing-masing, 62 hari
 bursa, 2026-05-29 .. 2026-08-28**.
 
 **Kesenjangan yang nyata:** arsipnya berhenti **28 Agustus**, sementara
-31 Agustus dan 1 September sudah lewat. Pemanennya manual (`docs/status-panen.md`
+31 Agustus dan 1 September sudah lewat. Pemanennya manual (`docs/panen/status-panen.md`
 menyebutnya "WAJIB rutin tiap sore ≥16:30") dan server hanya menyimpan ±90
 hari — **hari yang tak dipanen hilang permanen**. Jadi kesenjangan ini
 mendesak, bukan sekadar merapikan.

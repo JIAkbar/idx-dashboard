@@ -15,7 +15,7 @@ const ActivityTab = lazy(() => import('./neo-papan/ActivityTab').then((m) => ({ 
  * Johan 15 Sep 2026). Topiknya sama — sektor — jadi pembaca menemukannya di
  * satu tempat. Bukan penggabungan angka: Sektor memakai potret harian resmi,
  * dua bagian itu membangun deret sendiri dari sampel emiten likuid
- * (docs/peta-fungsi-halaman.md, "mirip tapi beda").
+ * (docs/desain/peta-fungsi-halaman.md, "mirip tapi beda").
  *
  * Komponen dipakai apa adanya. Kuncinya tetap kunci Neo Papan (`neo-papan`),
  * dan pembungkus `.neo-papan` dipertahankan karena gaya `np-*` kedua bagian

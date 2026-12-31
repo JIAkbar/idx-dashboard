@@ -19,7 +19,7 @@ REM      /SC WEEKLY /D MON,TUE,WED,THU,FRI /ST 18:30
 REM  Hapus: schtasks /Delete /TN "IDX-Update"
 REM
 REM  Argumen "auto" = tanpa pause di akhir (buat scheduled task).
-cd /d "%~dp0"
+cd /d "%~dp0..\..\"
 
 REM PYEXE bisa ditimpa dari lingkungan — 6 Sep 2026, saat bat ini mulai
 REM dilacak git dan berhenti jadi milik satu mesin. Yang tak menyetelnya

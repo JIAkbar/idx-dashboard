@@ -94,7 +94,7 @@ Pakai `scripts/riset/nilai_jejak.py` apa adanya — empat keputusannya (hari sin
 
 - Sumber sinyal kedua: `tesis` (bukan hanya `rekomendasi/<tgl>.json`). Hakim menerima `arah` dan `horizon_hari` per sinyal; `turun` = cermin.
 - Keluaran `data-idx/json/penilaian_tesis/<tgl>.json` sekali tulis (keputusan Johan #1: **publik**, berkas statis di Vercel; halaman membaca hasilnya dari situ, status di tabel `tesis` boleh disinkronkan lewat Edge Function idempoten kalau tampilan admin membutuhkannya).
-- Dipanggil dari `JALANKAN_BUKA_LAPTOP.bat` **sesudah** panen OHLCV + penggabung (hakim butuh `ohlc/` final), dan dari CI dengan urutan sama. Tesis dinilai hanya untuk tanggal yang barnya sudah final — data hari berjalan tidak pernah dipakai.
+- Dipanggil dari `scripts/jalankan/JALANKAN_BUKA_LAPTOP.bat` **sesudah** panen OHLCV + penggabung (hakim butuh `ohlc/` final), dan dari CI dengan urutan sama. Tesis dinilai hanya untuk tanggal yang barnya sudah final — data hari berjalan tidak pernah dipakai.
 - `swauji()` ditambah kasus `turun`, `tak_masuk` dengan area beli, dan jalur `main()` yang benar-benar dipakai (pelajaran IHSG ×100: uji harus menjalankan jalur produksi).
 
 ## 3. Jenjang

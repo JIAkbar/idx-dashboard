@@ -18,7 +18,7 @@ import { useMemo, useState } from 'react'
 /**
  * Reset tombol judul kolom ke tampilan teks polos — padanan `button{font:
  * inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0}`
- * (docs/design-lantai-bursa-reimagined.html:55). Aturan itu ada di "BASE" milik
+ * (docs/desain/design-lantai-bursa-reimagined.html:55). Aturan itu ada di "BASE" milik
  * artifact tapi TIDAK ikut disalin ke lantai.css (komentar lantai.css bilang
  * "sudah ditangani di luar .lantai", nyatanya belum — dasbor.css juga tidak
  * punya reset button global). Ditaruh inline di sini, bukan di lantai.css,
@@ -41,7 +41,7 @@ function thSort<T extends object>(s: UrutState<T>, k: keyof T, label: string, ka
 
 /**
  * Panel "Top Broker" — port buildBrokerPanel() index_live.html baris 2919-2967,
- * bergaya papan "Lantai Bursa" (docs/design-lantai-bursa-reimagined.html baris
+ * bergaya papan "Lantai Bursa" (docs/desain/design-lantai-bursa-reimagined.html baris
  * 558-581). Enam blok dan urutannya beku: Top Stock Trading by Volume/Value/
  * Frequency, lalu Top Broker by Volume/Value/Frequency — hanya lapisan tampilan
  * dan pengurutan lewat judul kolom (useUrut) yang ditambahkan.

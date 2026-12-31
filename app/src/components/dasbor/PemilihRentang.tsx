@@ -1,7 +1,7 @@
 /**
  * Pemilih rentang waktu — satu bentuk untuk seluruh aplikasi (#170, K2).
  *
- * Audit `docs/audit-kendali.md` §3.1.1 menemukan sembilan pola berbeda untuk
+ * Audit `docs/desain/audit-kendali.md` §3.1.1 menemukan sembilan pola berbeda untuk
  * kendali yang sama, bukan lima seperti dugaan awal: pil, tab, angka tahun
  * mentah, angka tanggal telanjang. Komponen ini menggantikan enam di antaranya
  * — sisanya memang beda kebutuhan (pemilih EDISI diskrit di Radar, jendela

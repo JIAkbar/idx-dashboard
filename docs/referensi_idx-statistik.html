@@ -1414,7 +1414,7 @@ Bangun HTML (tiap berkas ini berubah): <code>python "C:\1-Johan\10. Pengembangan
 <ul>
 <li><strong>URL / endpoint:</strong> <code>https://www.idx.co.id/primary/Statistic/GetStatistic</code> (<code>download_idx.py:62</code>) untuk daftar + unduhan PDF dari <code>idx.co.id/id/data-pasar/...</code>; parser <code>parse_idx_pdf.py</code> (harian), <code>parse_idx_weekly.py</code>, <code>parse_idx_monthly.py</code> (<code>MS&lt;YYMM&gt;-E</code>)</li>
 <li><strong>Jenis:</strong> dataset unduhan (PDF resmi IDX)</li>
-<li><strong>Akses &amp; batasan:</strong> rumahan (<code>JALANKAN_OTOMATIS.bat</code>, <code>download_idx.py --hari-ini --jenis semua</code>); PDF harian kadang terbit sore → cadangan Yahoo <code>^JKSE</code> sementara (J6). Mingguan ikut <code>update.yml</code> (Actions).</li>
+<li><strong>Akses &amp; batasan:</strong> rumahan (<code>scripts/jalankan/JALANKAN_OTOMATIS.bat</code>, <code>download_idx.py --hari-ini --jenis semua</code>); PDF harian kadang terbit sore → cadangan Yahoo <code>^JKSE</code> sementara (J6). Mingguan ikut <code>update.yml</code> (Actions).</li>
 <li><strong>Berkas lokal:</strong> <code>data-idx/json/index.json</code> + <code>ds_&lt;YYYYMMDD&gt;.json</code> (146 hari, isi terakhir 21 Agu 2026), <code>index_weekly.json</code> + <code>ws_*</code> (33 pekan, 14 Agu), <code>index_monthly.json</code> + <code>ms_*</code> (11 bulan, Sep 2025–Jul 2026)</li>
 <li><strong>Dipakai untuk:</strong> Beranda, Indeks Dunia, Top Stocks, Top Broker (broker level pasar dari PDF), Sektor &amp; Indeks, Statistik Berkala (chip Bulanan #203), Radar, Bulletin, <code>tanggalBursa.ts</code></li>
 <li><strong>Bukti di kode:</strong> <code>scripts/download_idx.py:62</code>, <code>app/src/lib/dasbor/dataHarian.ts:4,184</code>, <code>statistikBerkala.ts:296-297</code>, <code>views/dasbor/TopBroker.tsx</code></li>
@@ -3702,7 +3702,7 @@ berkas uji menemukan tipe di <code>stockDetailData.ts</code>, tiga baris <code>K
 <td>API JSON situs dengan User-Agent peramban + jeda (<code>idx_net.get</code>)</td>
 <td>IDX <code>GetStockSummary</code>, <code>GetBrokerSummary</code>, <code>GetFinancialReport</code>+XLSX, <code>GetCompanyProfiles(Detail)</code>, berita/pengumuman</td>
 <td><code>panen_asing.py</code>, <code>sinkron_emiten.py</code>, <code>fetch_broker_summary.py</code>, <code>panen_keuangan_idx.py</code>, <code>panen_profil_idx.py</code>, <code>panen_sektor_idx.py</code>, <code>panen_kabar.py</code></td>
-<td><code>panen-harian-rumah.yml</code> (self-hosted, Sen–Jum 18:30 WIB: daftar emiten → OHLC → asing → segarkan harga → broker pasar → broker per emiten 12 varian → kartu → kandidat deep dive → valuasi → seasonality); <code>panen-kabar-rumah.yml</code> tiap 2 jam; <code>JALANKAN_OTOMATIS.bat</code> [1–8]; manual "Panen Lagi"</td>
+<td><code>panen-harian-rumah.yml</code> (self-hosted, Sen–Jum 18:30 WIB: daftar emiten → OHLC → asing → segarkan harga → broker pasar → broker per emiten 12 varian → kartu → kandidat deep dive → valuasi → seasonality); <code>panen-kabar-rumah.yml</code> tiap 2 jam; <code>scripts/jalankan/JALANKAN_OTOMATIS.bat</code> [1–8]; manual "Panen Lagi"</td>
 <td>IP rumahan wajib — datacenter 403</td>
 </tr>
 <tr>
@@ -5936,7 +5936,7 @@ menang atas segel asli) dan merah kalau ada catatan terbit yang angkanya sudah t
 <td>arsip broker per emiten Stockbit, gudang <code>broker_tahunan/</code></td>
 <td>Aliran Dana: rentang aktif; Neo Inventory: 126 hari bursa terakhir; Trader Papan: rentang pilihan</td>
 <td>Aliran Dana tab Overview, Neo Papan tab Inventory (Posisi 6 Bulan), Trader Papan</td>
-<td>Johan 15 Sep 2026 <em>"R2 saja, jendela ditulis di samping angkanya"</em> (#202); tabel pembanding <code>docs/pembanding-rumus-floor-broker.md</code></td>
+<td>Johan 15 Sep 2026 <em>"R2 saja, jendela ditulis di samping angkanya"</em> (#202); tabel pembanding <code>docs/data/pembanding-rumus-floor-broker.md</code></td>
 </tr>
 </tbody>
 </table>

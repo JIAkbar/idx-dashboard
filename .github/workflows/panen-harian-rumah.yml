@@ -212,7 +212,7 @@ jobs:
 
       # #250 (27 Sep 2026): IHSG harian dari Yahoo (^JKSE) + cadangan indeks
       # untuk hari yang PDF IDX-nya gagal. Dulu hanya dijalankan
-      # JALANKAN_OTOMATIS.bat dari bat laptop; sejak #241 bat itu tak memanen,
+      # scripts/jalankan/JALANKAN_OTOMATIS.bat dari bat laptop; sejak #241 bat itu tak memanen,
       # dan "IHSG harian" membeku 22 Sep. Urutan sama dengan bat: sebelum 2b
       # (IHSG Stockbit + jahit_ihsg).
       - name: 2a · IHSG harian (Yahoo)
@@ -337,7 +337,7 @@ jobs:
 
       # ── LAPIS TURUNAN (#164 B) ────────────────────────────────────────────
       # #160 B menutup lapis HARGA dan BROKER di sini; lapis TURUNAN tetap
-      # hanya ada di `JALANKAN_PANEN_SORE.bat` (18:00, laptop Johan). Saat
+      # hanya ada di `scripts/jalankan/JALANKAN_PANEN_SORE.bat` (18:00, laptop Johan). Saat
       # laptop mati 9 Sep 2026, dua belas berkas turunan berhenti di 8 Sep
       # sementara harga sudah 9 Sep — dan halaman yang membacanya memajang
       # angka dua hari basi tanpa satu pun alarm.
@@ -364,7 +364,7 @@ jobs:
       #   `scripts/gerbang_bulanan.py`, yang membaca umur dari ruas
       #   `dipanen_pada` di berkas keluaran — berkas yang dilacak git, jadi
       #   ikut ke ruang kerja ini. Keduanya TETAP tidak dipindahkan, dengan
-      #   alasan baru: `JALANKAN_PANEN_SORE.bat` memanen keduanya tiap sore
+      #   alasan baru: `scripts/jalankan/JALANKAN_PANEN_SORE.bat` memanen keduanya tiap sore
       #   di laptop yang sama dengan runner ini (antrean #182). Memanennya
       #   juga di sini berarti dua jalur menulis 1.927 berkas yang sama.
       #
@@ -618,11 +618,11 @@ jobs:
           exit $LASTEXITCODE
 
       # Keystats & info Stockbit HARIAN (keputusan Johan #182 A) — dulu cuma
-      # dipanen `JALANKAN_PANEN_SORE.bat` sore hari di laptop Johan; alur ini
+      # dipanen `scripts/jalankan/JALANKAN_PANEN_SORE.bat` sore hari di laptop Johan; alur ini
       # jadi SATU-SATUNYA pemanen harian sejak bat laptop berhenti memanen.
       # Profil tetap BULANAN lewat gerbang: `gerbang_bulanan.py` keluar 0 =
       # jatuh tempo (panen), 1 = belum, 2 = galat — dua yang terakhir dilewati
-      # (lihat `JALANKAN_BUKA_LAPTOP.bat` baris gerbang yang sama).
+      # (lihat `scripts/jalankan/JALANKAN_BUKA_LAPTOP.bat` baris gerbang yang sama).
       - name: 9 · Keystats, info, dan profil Stockbit
         if: ${{ env.HANYA_BROKER != 'true' }}
         continue-on-error: true

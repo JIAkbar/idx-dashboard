@@ -14,12 +14,12 @@ Google News RSS adalah **pencarian publik** tanpa kunci API — bukan endpoint
 idx.co.id — jadi kandidat pertama yang diuji untuk jalur awan yang tak
 bergantung IP rumahan (permintaan Johan 20 Agu 2026: "web search berita saham
 yang bisa dijalankan di github action juga"). Status pembuktian dari IP
-datacenter GitHub ada di `docs/status-panen.md`, BUKAN disimpulkan dari 200
+datacenter GitHub ada di `docs/panen/status-panen.md`, BUKAN disimpulkan dari 200
 di mesin ini — lihat catatan di `google_news()`.
 
 **Endpoint IDX menolak permintaan tanpa header peramban** — tanpa `User-Agent`
 dan `Referer` keduanya menjawab 403/302 ke halaman 404. Ini bukan blokir IP
-(lihat `docs/sumber-fundamental-idx.md`), cuma penyaring klien.
+(lihat `docs/data/sumber-fundamental-idx.md`), cuma penyaring klien.
 
 Yang disimpan hanya METADATA: judul, tautan, waktu, sumber, dan kode emiten
 kalau ada. Isi beritanya TIDAK disalin — kita menunjuk ke sumbernya, bukan
@@ -318,7 +318,7 @@ def rss(nama: str, url: str, batas: int, arsip: str | None = None) -> list[dict]
 
     Feed publik biasa **tanpa batasan IP**, beda dari endpoint IDX.
     Itu yang membuat mereka bisa dipanen dari GitHub Actions (lihat
-    `--hanya` di bawah dan `docs/panen-kabar.md`).
+    `--hanya` di bawah dan `docs/panen/panen-kabar.md`).
 
     `arsip` override label arsip mentah — perlu kalau `rss()` dipanggil
     berkali-kali dengan `nama` yang sama (Google News: 3 kueri berbeda),
@@ -397,7 +397,7 @@ def google_news(batas: int) -> list[dict]:
     Kontan (lihat docstring modul). **Belum terbukti tembus dari awan** —
     200 di mesin ini cuma membuktikan sumbernya hidup, bukan soal IP
     datacenter GitHub (persis kasus IDX/Kontan yang sudah pernah menjebak,
-    lihat `docs/status-panen.md`). Baris "belum terbukti" itu hanya boleh
+    lihat `docs/panen/status-panen.md`). Baris "belum terbukti" itu hanya boleh
     berubah sesudah ada run awan yang hijau dan benar-benar mengisinya.
 
     Dedup di sini pakai tautan+judul+waktu (aturan proyek — jangan tautan

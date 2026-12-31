@@ -17,7 +17,7 @@ lapisan tampilan, kecuali perbaikan bug dan penambahan yang disebut eksplisit di
 Vitest 4, oxlint. Python 3.11 + yfinance untuk pipeline data.
 
 **Spec:** `docs/superpowers/specs/2026-08-11-migrasi-artifact-react-design.md`
-**Sumber visual:** `docs/design-lantai-bursa-reimagined.html` (1.157 baris; CSS 4–341,
+**Sumber visual:** `docs/desain/design-lantai-bursa-reimagined.html` (1.157 baris; CSS 4–341,
 markup 342–778, skrip 779–1157)
 
 ## Global Constraints
@@ -26,7 +26,7 @@ markup 342–778, skrip 779–1157)
   dihapus, atau digabung. Hanya lapisan tampilan yang berubah. Pengecualian hanya yang
   tertulis eksplisit di rencana ini.
 - **Port byte-per-byte.** Aturan CSS dan nilai token disalin dari
-  `docs/design-lantai-bursa-reimagined.html`, tidak ditulis ulang dari ingatan
+  `docs/desain/design-lantai-bursa-reimagined.html`, tidak ditulis ulang dari ingatan
   (`kemampuan-workflow.md` §169).
 - **Hijau/merah hanya untuk arah angka.** Tidak boleh dipakai sebagai warna chrome,
   kategori simpul grafik, atau aksen navigasi. Warna aksen antarmuka = amber.
@@ -88,7 +88,7 @@ diam-diam. Karena itu blok token artifact **tidak** ditaruh di `:root`, melainka
 **Files:**
 - Create: `app/src/dasbor/lantai.css`
 - Modify: `app/src/components/dasbor/DasborLayout.tsx:6` (impor CSS)
-- Reference: `docs/design-lantai-bursa-reimagined.html:4-341`
+- Reference: `docs/desain/design-lantai-bursa-reimagined.html:4-341`
 
 **Interfaces:**
 - Consumes: —
@@ -108,7 +108,7 @@ pemindahan angka IHSG ke papan flap (Task 2) dan penyatuan dua kalender (Task 10
 
 - [ ] **Step 1: Baca sumber, jangan tulis ulang**
 
-Baca `docs/design-lantai-bursa-reimagined.html` baris 4–341 utuh. Semua aturan CSS di rentang
+Baca `docs/desain/design-lantai-bursa-reimagined.html` baris 4–341 utuh. Semua aturan CSS di rentang
 itu akan dipindah apa adanya; nilai warna, ukuran, dan komentar penjelas ikut disalin.
 
 - [ ] **Step 2: Buat `lantai.css` dengan blok token di dalam `.lantai`**
@@ -119,7 +119,7 @@ seperti ini — nilai-nilainya disalin persis:
 ```css
 /*
  * Token + primitif artifact "Lantai Bursa"
- * (docs/design-lantai-bursa-reimagined.html baris 4-341), disalin verbatim.
+ * (docs/desain/design-lantai-bursa-reimagined.html baris 4-341), disalin verbatim.
  *
  * Blok token SENGAJA tidak di :root. dasbor.css mendefinisikan --bg2/--bg3 di
  * .dasbor-shell[data-theme], selektor yang lebih spesifik daripada :root untuk
@@ -215,7 +215,7 @@ commit-nya akan dirujuk sebagai contoh di prompt sesi berikutnya.
 - Create: `app/src/lib/dasbor/ytd.ts`, `app/src/lib/dasbor/ytd.test.ts`
 - Create: `app/src/components/dasbor/Papan.tsx`
 - Modify: `app/src/views/dasbor/IndeksDunia.tsx`
-- Reference: `docs/design-lantai-bursa-reimagined.html:368-496`
+- Reference: `docs/desain/design-lantai-bursa-reimagined.html:368-496`
 
 **Interfaces:**
 - Consumes: `.lantai` primitif dari Task 1; `useDataHarian()` dari
@@ -295,7 +295,7 @@ Expected: PASS 3 test.
 ```tsx
 /**
  * Papan split-flap — tiap karakter angka jadi satu kartu .flap, pemisah ribuan
- * dan koma memakai varian .sym. Port docs/design-lantai-bursa-reimagined.html
+ * dan koma memakai varian .sym. Port docs/desain/design-lantai-bursa-reimagined.html
  * baris 121-129 (animasi flip + jeda bertahap per kartu ada di CSS).
  */
 export function Papan({ nilai }: { nilai: number }) {
@@ -363,7 +363,7 @@ Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>"
 
 **Files:**
 - Modify: `app/src/views/dasbor/Feedback.tsx`
-- Reference: `docs/design-lantai-bursa-reimagined.html:738-778`
+- Reference: `docs/desain/design-lantai-bursa-reimagined.html:738-778`
 
 **Interfaces:**
 - Consumes: `.lantai` primitif (Task 1), pola view dari Task 2.
@@ -409,7 +409,7 @@ Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>"
 - Modify: `app/src/views/dasbor/KalkulatorJia.tsx`
 - Modify: `app/src/views/dasbor/kalkulator/AvgDown.tsx`, `ProfitAra.tsx`, `RiskReward.tsx`,
   `Dividen.tsx`
-- Reference: `docs/design-lantai-bursa-reimagined.html:710-737`
+- Reference: `docs/desain/design-lantai-bursa-reimagined.html:710-737`
 
 **Interfaces:**
 - Consumes: `.lantai` primitif, pola Task 2.
@@ -492,7 +492,7 @@ Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>"
 
 **Files:**
 - Modify: `app/src/views/dasbor/TopStocks.tsx`
-- Reference: `docs/design-lantai-bursa-reimagined.html:497-557`
+- Reference: `docs/desain/design-lantai-bursa-reimagined.html:497-557`
 
 **Interfaces:**
 - Consumes: `.lantai` primitif, pola Task 2.
@@ -549,7 +549,7 @@ Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>"
 - Create: `app/src/lib/dasbor/useUrut.ts`, `app/src/lib/dasbor/useUrut.test.ts`
 - Modify: `app/src/views/dasbor/TopBroker.tsx`
 - Modify: `app/src/views/dasbor/TopStocks.tsx` (pasang pengurutan pada 6 tabelnya)
-- Reference: `docs/design-lantai-bursa-reimagined.html:558-581`
+- Reference: `docs/desain/design-lantai-bursa-reimagined.html:558-581`
 
 **Interfaces:**
 - Consumes: `.lantai` primitif.
@@ -695,7 +695,7 @@ Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>"
 **Files:**
 - Create: `app/src/components/dasbor/BatangPeringkat.tsx`
 - Modify: `app/src/views/dasbor/SektorIndeks.tsx`
-- Reference: `docs/design-lantai-bursa-reimagined.html:582-598`, `240-256`
+- Reference: `docs/desain/design-lantai-bursa-reimagined.html:582-598`, `240-256`
 
 **Interfaces:**
 - Consumes: `.lantai` primitif; ruas `sectors:[{n,v,d,ytd}]` dari `useDataHarian()`
@@ -805,7 +805,7 @@ Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>"
 
 **Files:**
 - Modify: `app/src/views/dasbor/ChartIndeks.tsx:65-73,102,123-135,140,154,184,190`
-- Reference: `docs/design-lantai-bursa-reimagined.html:599-617`
+- Reference: `docs/desain/design-lantai-bursa-reimagined.html:599-617`
 
 **Interfaces:**
 - Consumes: `.lantai` primitif; `useTheme()` dari `context/ThemeContext`.
@@ -1032,7 +1032,7 @@ Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>"
 - Create: `scripts/cek_broker_summary.py`
 - Modify: `app/src/views/dasbor/BrokerSummary.tsx` dan
   `app/src/views/dasbor/broker-summary/{Flow,Inventory,Nego,Quadrant}.tsx`
-- Reference: `docs/design-lantai-bursa-reimagined.html:671-709`
+- Reference: `docs/desain/design-lantai-bursa-reimagined.html:671-709`
 
 **Interfaces:**
 - Consumes: `.lantai` primitif; `BS_DATA`/`BS_AVAIL` dari
@@ -1145,7 +1145,7 @@ Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>"
 **Files:**
 - Modify: `app/src/views/dasbor/StockDetail.tsx`
 - Modify: `app/src/views/dasbor/stock-detail/{KolomKuartalan,KolomLaporan,KolomValuasi,PanelValuasiInteraktif}.tsx`
-- Reference: `docs/design-lantai-bursa-reimagined.html:618-647`
+- Reference: `docs/desain/design-lantai-bursa-reimagined.html:618-647`
 
 **Prasyarat:** Task 9 selesai — kalau tidak, halaman ini akan direskin di atas angka yang
 masih salah dan hasilnya tidak bisa diverifikasi.
@@ -1214,7 +1214,7 @@ Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>"
 **Files:**
 - Modify: `app/src/views/dasbor/PetaInvestor.tsx`, `app/src/lib/dasbor/graphRender.ts`
 - Modify: `app/src/views/dasbor/peta-investor/{ByStock,ByInvestor,DetailPanel,PetaInvestorSearch}.tsx`
-- Reference: `docs/design-lantai-bursa-reimagined.html:648-670`
+- Reference: `docs/desain/design-lantai-bursa-reimagined.html:648-670`
 
 **Interfaces:**
 - Consumes: `.lantai` primitif; `petaInvestorData.ts`.

@@ -89,7 +89,7 @@ JAM_BUKA, JAM_TUTUP = 7, 19          # jendela kabar WIB, sama dengan cron panen
 # 18 dipasang SAMA dengan sumber bervolume tinggi lain (IPOT/Kontan) sebagai
 # titik awal, bukan hasil ukur. Ukur ulang begitu ada riwayat nyata.
 #
-# Kalibrasi ulang: lihat blok di ujung `docs/panen-kabar.md`.
+# Kalibrasi ulang: lihat blok di ujung `docs/panen/panen-kabar.md`.
 #
 # kunci → (label, berkas, pencocok item, ambang jam kabar)
 SUMBER: dict[str, tuple[str, Path, "object", float]] = {

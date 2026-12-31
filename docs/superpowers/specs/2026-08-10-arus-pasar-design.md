@@ -1,6 +1,6 @@
 # Arus Pasar — Desain Ujicoba Terbitan (2026-08-10)
 
-Metodologi lengkap: `METODOLOGI-ANALISA.md` (akar repo). Dokumen ini hanya keputusan desain
+Metodologi lengkap: `docs/METODOLOGI-ANALISA.md` (akar repo). Dokumen ini hanya keputusan desain
 ujicoba yang sudah disetujui user.
 
 ## Keputusan

@@ -68,7 +68,7 @@ export const MENU_GRUP: MenuGrup[] = [
   // "ya #200 A susunan lima pintu"). Tiap pintu tepat SATU menu utama; sisanya
   // tab di halaman itu. `grup` sebuah tab wajib sama dengan grup induknya —
   // sebelum ini Chart bergrup Emiten tapi tampil di pintu Pasar, dan tujuh
-  // halaman bergrup Dev tersebar di tiga pintu (docs/peta-fungsi-halaman.md).
+  // halaman bergrup Dev tersebar di tiga pintu (docs/desain/peta-fungsi-halaman.md).
   {
     id: 'pasar', kode: 'PSR', label: 'Pasar hari ini',
     ikon: 'M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6',

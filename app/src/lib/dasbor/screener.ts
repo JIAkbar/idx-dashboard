@@ -26,7 +26,7 @@ export interface BarisScreener {
    *  `nilai` (nilai transaksi hari TERAKHIR saja). Dipakai filter likuiditas
    *  bertingkat (lib/dasbor/likuiditas.ts); median dipilih supaya satu hari
    *  crossing raksasa tak menaikkan angkanya seolah sahamnya selalu seramai
-   *  itu (lihat docs/likuiditas-acuan.md). */
+   *  itu (lihat docs/data/likuiditas-acuan.md). */
   likuiditas: number | null
   sss_d: LabelSkor | null
   sss_w: LabelSkor | null

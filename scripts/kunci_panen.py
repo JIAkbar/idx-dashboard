@@ -88,8 +88,8 @@ def main() -> int:
 def uji() -> int:
     proses = [
         {"ProcessId": 1, "ParentProcessId": 0, "Name": "explorer.exe", "CommandLine": "explorer.exe"},
-        {"ProcessId": 10, "Name": "cmd.exe", "ParentProcessId": 1, "CommandLine": 'cmd /c "C:\\x\\JALANKAN_PANEN_SORE.bat" auto'},
-        {"ProcessId": 11, "Name": "cmd.exe", "ParentProcessId": 10, "CommandLine": 'cmd /c "C:\\x\\JALANKAN_PANEN_SORE.bat" auto'},
+        {"ProcessId": 10, "Name": "cmd.exe", "ParentProcessId": 1, "CommandLine": 'cmd /c "C:\\x\\scripts/jalankan/JALANKAN_PANEN_SORE.bat" auto'},
+        {"ProcessId": 11, "Name": "cmd.exe", "ParentProcessId": 10, "CommandLine": 'cmd /c "C:\\x\\scripts/jalankan/JALANKAN_PANEN_SORE.bat" auto'},
         {"ProcessId": 12, "Name": "python.exe", "ParentProcessId": 11, "CommandLine": "python scripts\\kunci_panen.py --bersihkan-basi"},
         {"ProcessId": 20, "Name": "python.exe", "ParentProcessId": 1, "CommandLine": "python scripts\\panen_broker_harian.py --tanggal 2026-09-17"},
         {"ProcessId": 30, "Name": "python.exe", "ParentProcessId": 1, "CommandLine": "python ruang-agen\\server.py 5190"},
@@ -101,7 +101,7 @@ def uji() -> int:
     tanpa = [p for p in proses if p["ProcessId"] != 20]
     assert pemegang(tanpa, leluhur(tanpa, 12)) == []
     # Bat lain yang hidup (bukan leluhur) memegang kunci.
-    lain = tanpa + [{"ProcessId": 40, "Name": "cmd.exe", "ParentProcessId": 1, "CommandLine": "cmd /c JALANKAN_BUKA_LAPTOP.bat auto"}]
+    lain = tanpa + [{"ProcessId": 40, "Name": "cmd.exe", "ParentProcessId": 1, "CommandLine": "cmd /c scripts/jalankan/JALANKAN_BUKA_LAPTOP.bat auto"}]
     assert [p["ProcessId"] for p in pemegang(lain, leluhur(lain, 12))] == [40]
     # Editor yang membuka berkas pemanen bukan pemegang.
     ed = tanpa + [{"ProcessId": 50, "Name": "notepad++.exe", "ParentProcessId": 1,

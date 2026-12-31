@@ -3,7 +3,7 @@
 Menggantikan klasifikasi Yahoo yang selama ini dipakai (`fundamental/*.json`
 ruas `sector`), yang bukan IDX-IC dan tak mengenal papan pencatatan.
 
-**Jauh lebih murah dari rencana semula.** `docs/sumber-fundamental-idx.md` #157
+**Jauh lebih murah dari rencana semula.** `docs/data/sumber-fundamental-idx.md` #157
 mengasumsikan sektor harus diambil dari sheet `1000000` di dalam berkas XLSX
 laporan keuangan — artinya mengunduh ratusan berkas. Diuji 17 Agu 2026:
 `GetCompanyProfiles` **sudah memuat seluruh rantainya** dalam SATU permintaan:

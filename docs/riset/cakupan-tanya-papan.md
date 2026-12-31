@@ -63,7 +63,7 @@ Daftar lengkap dan hasil akhirnya ada di
 Sesuai prioritas di brief — perlebar dulu, baru tambah entri:
 
 **Entri baru (3)** — sourced dari `docs/rencana-berjalan.md` bagian
-"Keputusan yang sudah diambil" dan `docs/PIPELINE-DATA.md`:
+"Keputusan yang sudah diambil" dan `docs/panen/PIPELINE-DATA.md`:
 
 1. `manfaat-kontributor` — jenjang lebih tinggi membuka kuota & fitur
    bertahap, kredit ikut setoran disetujui.
@@ -71,7 +71,7 @@ Sesuai prioritas di brief — perlebar dulu, baru tambah entri:
    lain (sumber: baris "Identitas penyetor" di tabel keputusan); isi data
    pribadi/setoran orang lain sengaja tak dibuka lewat Tanya PAPAN.
 3. `kesegaran-data` — jadwal pembaruan otomatis (proses utama ~18:30 WIB,
-   cadangan ~20:00 WIB, sumber `docs/PIPELINE-DATA.md`), bukan real-time.
+   cadangan ~20:00 WIB, sumber `docs/panen/PIPELINE-DATA.md`), bukan real-time.
 
 **Kunci diperlebar (9 entri)**: `cara-jadi-kontributor` (+kewajiban),
 `kredit-setoran` (+muncul edisi), `sumber-data` (+laporan keuangan),

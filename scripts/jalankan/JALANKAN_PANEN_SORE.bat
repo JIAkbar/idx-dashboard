@@ -10,12 +10,12 @@ REM  ada" membuat bar HARI INI dilewati diam-diam tanpa galat.
 REM  Jahit IHSG kini berpenjaga resmi (bar menyimpang >0,5% dari statistik
 REM  resmi diganti angka resmi - insiden chartbit 27 Agu 6521,75 vs 6428,11).
 REM ============================================================
-cd /d "%~dp0"
+cd /d "%~dp0..\..\"
 REM PYEXE bisa ditimpa dari lingkungan — 6 Sep 2026, saat bat ini mulai
 REM dilacak git dan berhenti jadi milik satu mesin. Yang tak menyetelnya
 REM tetap dapat jalur bawaan yang sama seperti sebelumnya.
 REM --- Encoding keluaran (ralat 12 Sep 2026) ----------------------------
-REM  Baris ini HILANG di sini sementara saudaranya JALANKAN_BUKA_LAPTOP.bat
+REM  Baris ini HILANG di sini sementara saudaranya scripts/jalankan/JALANKAN_BUKA_LAPTOP.bat
 REM  sudah menyetelnya sejak 5 Sep 2026 - dan komentar di sana menceritakan
 REM  insiden yang persis sama: "panen_asing.py mati di baris cetak pembukanya
 REM  selama berhari-hari, jadi asing/ berhenti di 3 Sep dan dua turunan ikut
@@ -135,11 +135,11 @@ REM #245 (27 Sep 2026): kunci milik jalan yang sudah MATI dibuang dulu. Tanpa in
 REM kunci dari bat yang jendelanya ditutup membuat jalan berikutnya keluar tanpa
 REM memanen (24 Sep 2026). scripts\kunci_panen.py memeriksa proses yang hidup;
 REM kunci milik proses hidup TIDAK disentuh. Keluar 2 = kunci basi dihapus.
-if not exist "%~dp0.panen.lock" goto kunci_tak_ada
+if not exist "%~dp0..\..\.panen.lock" goto kunci_tak_ada
 "%PYEXE%" scripts\kunci_panen.py --bersihkan-basi
 if errorlevel 2 set KUNCI_BASI=1
 :kunci_tak_ada
-if not exist "%~dp0.panen.lock" goto kunci_bebas
+if not exist "%~dp0..\..\.panen.lock" goto kunci_bebas
 if not defined PAPAN_TUNGGU_KUNCI set PAPAN_TUNGGU_KUNCI=0
 if %PAPAN_TUNGGU_KUNCI% GEQ 40 goto kunci_tetap_dipegang
 if %PAPAN_TUNGGU_KUNCI%==0 echo Pipeline lain sedang jalan - .panen.lock ada - menunggu sampai 20 menit.
@@ -158,11 +158,11 @@ set PAPAN_RC=1
 goto keluar_tanpa_kunci
 :kunci_bebas
 if defined PAPAN_TUNGGU_KUNCI echo Kunci dilepas sesudah menunggu %PAPAN_TUNGGU_KUNCI% x 30 detik - lanjut.
-mkdir "%~dp0.panen.lock" 2>nul
+mkdir "%~dp0..\..\.panen.lock" 2>nul
 REM #238 A: berkas ringkasan jalan ini - satu baris "GAGAL: ..." per langkah gagal.
 for /f %%t in ('call "%PYEXE%" -c "import datetime;print(datetime.date.today().isoformat())"') do set TGL_RINGKAS=%%t
-set "RINGKAS=%~dp0logs\ringkasan_panen_sore_%TGL_RINGKAS%.txt"
-if not exist "%~dp0logs" mkdir "%~dp0logs"
+set "RINGKAS=%~dp0..\..\logs\ringkasan_panen_sore_%TGL_RINGKAS%.txt"
+if not exist "%~dp0..\..\logs" mkdir "%~dp0..\..\logs"
 > "%RINGKAS%" echo PAPAN sore - mulai %date% %time%
 if defined KUNCI_BASI call :gagal "kunci basi dari jalan sebelumnya dihapus - jalan itu mati sebelum selesai, datanya mungkin belum ter-commit"
 REM Sejak titik ini kunci MILIK proses ini, jadi :akhir boleh melepasnya.
@@ -230,7 +230,7 @@ echo.
 echo [B2] Broker hari-tuntas - 6 varian bentuk PERSIS CI, 8 utas
 REM -- ENAM varian, bukan dua belas. Ketetapan Johan 1 Sep 2026: "tidak
 REM -- perlu harvest 12 varian cukup 6 varian saja ... net dihitung dari
-REM -- gross dan sudah ada SOP nya" (docs/desain-broker-summary.md:26 --
+REM -- gross dan sudah ada SOP nya" (docs/desain/desain-broker-summary.md:26 --
 REM -- "NET = beli - jual, dihitung di klien").
 REM --
 REM -- Dibuktikan sebelum dibuang, bukan diasumsikan: 19.888 dari 19.944
@@ -272,7 +272,7 @@ for /f %%y in ('call "%PYEXE%" -c "import datetime;print(datetime.date.today().y
 REM Pagar tahun (#68). Tanpa ini, TAHUN_KINI kosong membuat barisnya jadi
 REM "--tahun --paralel 8": pengurai menelan --paralel sebagai nilai --tahun
 REM dan angka 8 jatuh jadi KODE EMITEN - itu asal broker_tahunan/8 pada
-REM 6 Sep 18:27. Baris kembar di JALANKAN_BUKA_LAPTOP.bat sudah berpagar
+REM 6 Sep 18:27. Baris kembar di scripts/jalankan/JALANKAN_BUKA_LAPTOP.bat sudah berpagar
 REM sejak awal; yang ini tertinggal.
 if "%TAHUN_KINI%"=="" (echo   [E] PERINGATAN: tahun tak terbaca, memakai 2026 ^& lanjut) & if "%TAHUN_KINI%"=="" set TAHUN_KINI=2026
 REM --inkremental (#219, Johan 22 Sep 2026): hanya emiten yang arsipnya berubah
@@ -486,7 +486,7 @@ echo   Data ter-push ke GitHub pada percobaan %DORONG_COBA%.
 :akhir
 REM #238 A: ringkasan + notifikasi. Selalu keluar 0, jadi tak mengubah kode keluar bat.
 if defined RINGKAS "%PYEXE%" scripts\ringkas_panen.py "%RINGKAS%" "Panen Sore"
-if defined PAPAN_KUNCI_MILIK rmdir "%~dp0.panen.lock" 2>nul
+if defined PAPAN_KUNCI_MILIK rmdir "%~dp0..\..\.panen.lock" 2>nul
 :keluar_tanpa_kunci
 REM Kode keluar dititipkan ke berkas untuk induk di :TEE (#146 A) — lihat
 REM alasannya di sana. Ditulis SEBELUM pause supaya jalan manual yang ditutup

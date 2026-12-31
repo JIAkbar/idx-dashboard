@@ -17,7 +17,7 @@ tak lahir dari "tidak dilihat".
 | 2 | **Peta fitur dari UI** — tiap menu/tab/tombol/dialog dibuka & disnapshot, termasuk yang butuh login (minta Johan login) | chrome-devtools `take_snapshot`, screenshot | daftar fitur per halaman |
 | 3 | **Endpoint nyata** — tab Network saat tiap fitur dipakai, bukan tebakan dari bundle | `list_network_requests`, `curl` ulang endpoint publik | URL + parameter + bentuk balasan |
 | 4 | **Sumber data** — dari bentuk balasan, tentukan data hulunya (IDX/KSEI/broker feed/tick intraday) | bedah JSON, decode payload | satu kalimat per fitur: "butuh data X pada granularitas Y" |
-| 5 | **Peta ke bahan baku kita** — sudah ada / bisa dipanen / mustahil | `docs/status-panen.md`, inventaris Stockbit | tabel fitur × status bahan |
+| 5 | **Peta ke bahan baku kita** — sudah ada / bisa dipanen / mustahil | `docs/panen/status-panen.md`, inventaris Stockbit | tabel fitur × status bahan |
 | 6 | **Keputusan replikasi** — total / sebagian / tidak, dengan alasannya | Johan | baris di `antrean.md` |
 | 7 | **Desain versi kita** — apa yang lebih dari referensi, bukan cuma sama | mockup artifact | template di `docs/desain/` |
 

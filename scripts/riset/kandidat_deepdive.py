@@ -64,7 +64,7 @@ dibuktikan Broker Summary.
 
 Skor = jumlah sinyal (0-5). Kandidat = skor ≥ 3 DAN likuiditas median 20 hari
 ≥ Rp1 miliar/hari (ambang `TINGKAT_LIKUIDITAS.mrd1`, lihat
-`docs/likuiditas-acuan.md`) — di bawah itu Broker Summary-nya pun tipis dan
+`docs/data/likuiditas-acuan.md`) — di bawah itu Broker Summary-nya pun tipis dan
 Deep Dive-nya takkan punya bahan.
 
 Keluaran: `data-idx/json/kandidat_deepdive.json` — daftar terurut skor, tiap

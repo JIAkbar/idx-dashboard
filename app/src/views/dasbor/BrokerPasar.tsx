@@ -11,7 +11,7 @@ const BrokerSummary = lazy(() => import('./BrokerSummary').then((m) => ({ defaul
  * Broker Pasar — Top Broker dan Broker Summary level pasar jadi SATU halaman
  * (#200 A gelombang 2, keputusan Johan 15 Sep 2026: "ya #200 A susunan lima
  * pintu"). Keduanya membaca rekap broker harian yang sama (`brokerHarian.ts`,
- * tumpang tindih T1 di docs/peta-fungsi-halaman.md); bedanya kedalaman.
+ * tumpang tindih T1 di docs/desain/peta-fungsi-halaman.md); bedanya kedalaman.
  *
  * Isi kedua komponen sengaja TIDAK ditulis ulang. Kunci akses tetap per
  * bagian — Peringkat mengikuti `topbroker` (dijaga rute), Rincian mengikuti

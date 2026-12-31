@@ -14,7 +14,7 @@ datacenter — jadi kandidat pertama.
 
 **Belum terbukti tembus dari IP datacenter GitHub** — 200 dari mesin ini
 tidak membuktikan apa pun soal itu (persis kejadian IDX/Kontan yang sudah
-menjebak sebelumnya). Lihat `docs/status-panen.md` untuk status run awan
+menjebak sebelumnya). Lihat `docs/panen/status-panen.md` untuk status run awan
 yang membuktikannya.
 
 Tiga kueri (`GOOGLE_NEWS_KUERI` di `panen_kabar.py`), bukan satu — dan bukan
@@ -47,7 +47,7 @@ sudah basi 10+ jam. Karena itu ada DUA jalur:
 
 | Jalur | Isi | Kapan |
 |---|---|---|
-| `JALANKAN_OTOMATIS.bat` langkah [6/8] | Kabar + harga + PDF, satu paket | Sekali sehari, sore |
+| `scripts/jalankan/JALANKAN_OTOMATIS.bat` langkah [6/8] | Kabar + harga + PDF, satu paket | Sekali sehari, sore |
 | `scripts\panen_kabar.ps1` | Kabar SAJA | Bisa lebih sering, tiap jam bursa |
 
 Keduanya independen — kalau salah satu belum sempat dijadwalkan, yang lain
@@ -73,7 +73,7 @@ memberitakan hal yang sama).
 
 Dua dari empat sumber (`IDX berita`, `IDX pengumuman`) memanggil endpoint
 `idx.co.id` yang **memblokir IP datacenter** — termasuk runner GitHub Actions
-dan Netlify (lihat `docs/sumber-fundamental-idx.md`). Dari IP rumahan (mesin
+dan Netlify (lihat `docs/data/sumber-fundamental-idx.md`). Dari IP rumahan (mesin
 ini) semua endpoint menjawab 200. Karena skrip ini menggabungkan 4 sumber
 dalam satu berkas keluaran, memisah "yang IDX di Actions, yang non-IDX di
 lokal" berarti dua jalur commit ke berkas yang sama — lebih rumit daripada
@@ -95,7 +95,7 @@ Hapus:
 schtasks /Delete /TN "IDX-Kabar"
 ```
 
-`JALANKAN_OTOMATIS.bat` (paket harga+kabar+PDF harian) punya perintah
+`scripts/jalankan/JALANKAN_OTOMATIS.bat` (paket harga+kabar+PDF harian) punya perintah
 schtasks sendiri di komentar bagian atas berkas itu — belum didaftarkan,
 lihat `docs/rencana-berjalan.md` #148.
 

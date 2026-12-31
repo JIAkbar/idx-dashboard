@@ -181,7 +181,7 @@ export function cariHariAdjacent(tanggal: TanggalIndex[], aktif: string | null) 
 /**
  * Kalender dasbor: dropdown bulan + week-strip + jam sesi bursa IDX + grid
  * bulan — struktur DOM & className mengikuti markup artifact asli
- * (docs/design-lantai-bursa-reimagined.html:394-417 — `.panel`/`.panel-h`/
+ * (docs/desain/design-lantai-bursa-reimagined.html:394-417 — `.panel`/`.panel-h`/
  * `.panel-b`/`.dd`/`.cal-strip`/`.cal-d`/`.sesi`/`.cal-grid` `.cg`, semua
  * sudah ada verbatim di lantai.css sejak Task 1). Satu penyimpangan sadar
  * dari artifact: sel `.cg.ada` menampilkan harga+persen IHSG (3 baris),

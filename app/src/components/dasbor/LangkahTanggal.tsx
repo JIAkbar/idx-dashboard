@@ -1,7 +1,7 @@
 /**
  * Panah langkah kiri/kanan — satu bentuk untuk seluruh aplikasi (#170, K1).
  *
- * Audit `docs/audit-kendali.md` §3.1.2 menemukan LIMA implementasi panah yang
+ * Audit `docs/desain/audit-kendali.md` §3.1.2 menemukan LIMA implementasi panah yang
  * berbeda ukuran, dua di antaranya di dalam `DatePicker.tsx` yang justru
  * komponen kanonisnya sendiri (24px untuk nav bulan, 26×32px untuk stepper
  * hari). Tak satu pun mencapai 44px, sementara sel tanggal yang diapitnya

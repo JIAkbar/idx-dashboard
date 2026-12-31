@@ -2,7 +2,7 @@
 
 Berlaku untuk **semua** angka harga yang dihasilkan PAPAN: target, support,
 resistance, sasaran pemulihan, harga bedah, apa pun. Kodenya di
-[`app/src/lib/fraksiHarga.ts`](../app/src/lib/fraksiHarga.ts), diuji di berkas
+[`app/src/lib/fraksiHarga.ts`](../../app/src/lib/fraksiHarga.ts), diuji di berkas
 test sebelahnya.
 
 ## Kenapa ini wajib

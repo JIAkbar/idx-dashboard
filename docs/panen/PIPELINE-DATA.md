@@ -14,14 +14,14 @@
 | Yahoo Finance — OHLC utk bulletin | `arus-pasar/fetch_ohlc.py` | Per edisi bulletin | — | (langsung JSON) | `arus-pasar/cache/ohlc-*.json` |
 | Orderbook Stockbit (arus broker per emiten) | **manual** — transkripsi tangkapan layar | Per edisi bulletin | `arus-pasar/edisi/*.json` | `arus-pasar/build.py` | `keluaran/*.html` + `*.pdf` (otomatis, Playwright print) |
 | idx.co.id — Broker Summary (endpoint `GetBrokerSummary`, agregat 88 broker) | `scripts/fetch_broker_summary.py` (fetch dari dalam page — Cloudflare tolak TLS non-browser) | Harian (`--hari N` utk backfill; riwayat endpoint sampai Agu 2023) | — | (langsung JSON) | `data-idx/json/broker/bs_*.json` + `index.json` |
-| idx.co.id — daftar resmi emiten (endpoint `GetStockSummary`, 963+ saham) | `scripts/sinkron_emiten.py` (fetch dari dalam page, sama pola Cloudflare) | Harian (lewat `JALANKAN_OTOMATIS.bat`) | — | (langsung JSON, lalu diff) | `data-idx/json/daftar_emiten.json` + panen `fundamental/<TICKER>.json` baru |
+| idx.co.id — daftar resmi emiten (endpoint `GetStockSummary`, 963+ saham) | `scripts/sinkron_emiten.py` (fetch dari dalam page, sama pola Cloudflare) | Harian (lewat `scripts/jalankan/JALANKAN_OTOMATIS.bat`) | — | (langsung JSON, lalu diff) | `data-idx/json/daftar_emiten.json` + panen `fundamental/<TICKER>.json` baru |
 | IDX Pengumuman Bursa — "Pemegang Saham di atas 1% (KSEI)" | `scripts/fetch_investor_map.py` (cari pengumuman mundur 240 hari → download lamp1 → parse PDF koordinat) | Bulanan tak beraturan; **berhenti terbit sejak 8 Juni 2026** — jalankan ulang berkala, otomatis nangkep begitu terbit lagi | `data owner/*.pdf` | (built-in) | `data-idx/json/investor_map.json` + `.meta.json` |
 
 Konsumen JSON: React app (`app/`, fetch `/data-idx/json/...`) dan situs statis `index.html`/`index_live.html`.
 
 ## Jalur otomatis — dua lapis
 
-**Lapis 1 (utama): PC lokal — `JALANKAN_OTOMATIS.bat`.**
+**Lapis 1 (utama): PC lokal — `scripts/jalankan/JALANKAN_OTOMATIS.bat`.**
 Download harian+mingguan → parse keduanya → commit `data-idx/json/` → push.
 Daftarkan sekali ke Windows Task Scheduler (perintah `schtasks` ada di komentar file bat itu, jalan tiap hari kerja 18:30 WIB). IP rumahan tidak diblokir IDX.
 
@@ -86,13 +86,13 @@ per Agu 2026) dilewati dan dicatat di log, bukan ditulis sbg file kosong;
 akan otomatis kepanen begitu Yahoo mengindeksnya (di run berikutnya, endpoint
 IDX tetap melaporkannya sbg "belum ada di database").
 
-Dijalankan tiap hari sbg langkah `[4/5]` di `JALANKAN_OTOMATIS.bat`, tidak
+Dijalankan tiap hari sbg langkah `[4/5]` di `scripts/jalankan/JALANKAN_OTOMATIS.bat`, tidak
 menghentikan pipeline kalau gagal (data harian/mingguan tetap ter-commit).
 
 ## Kalau data berhenti update, cek berurutan
 
 1. `gh run list --workflow=update.yml --limit 5` — merah semua? Berarti IDX blokir runner; pastikan Task Scheduler lokal jalan (`schtasks /Query /TN "IDX-Update"`).
-2. Jalankan manual `JALANKAN_OTOMATIS.bat` — lihat step mana yang gagal.
+2. Jalankan manual `scripts/jalankan/JALANKAN_OTOMATIS.bat` — lihat step mana yang gagal.
 3. Scrape gagal dari lokal juga? Struktur halaman IDX mungkin berubah (tab "Harian/Mingguan" atau selector `a[href*='.pdf']`) — cek `scripts/download_idx.py` bagian `TAB_LABEL`/`_kumpul_link`.
 4. Fundamental bolong? Cek run `update-fundamental.yml`; rate limit Yahoo di runner adalah tersangka pertama (lihat retry log).
 

@@ -9,7 +9,7 @@ interface InventoryProps {
 /**
  * Tab "Inventory" — port bsRenderBrokerTable() index_live.html baris 5927-5949.
  * Gaya Lantai Bursa (Task 10): `.tbl` + kode broker `.bchip` + batang nilai
- * `.bar-tr`/`.bar-fl` (docs/design-lantai-bursa-reimagined.html:687-696).
+ * `.bar-tr`/`.bar-fl` (docs/desain/design-lantai-bursa-reimagined.html:687-696).
  * Chrome kartu (panel/panel-h) dipegang parent BrokerSummary.tsx — komponen
  * ini cuma mengembalikan isi tabel.
  */

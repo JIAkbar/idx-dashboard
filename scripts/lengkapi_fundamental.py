@@ -46,7 +46,7 @@ itu); 1 (RIGS) sengaja DILEWATI oleh guard sanity-check kedua di bawah karena
 `q_net_income`-nya sendiri korup ~11.000× (bug lain, bukan currency-timing),
 dan versi LAMA-nya kebetulan benar — lihat docstring `q_eps_baru`.
 
-Yang SENGAJA TIDAK diisi (dan kenapa) — lihat juga docs/workflow-fundamental.md:
+Yang SENGAJA TIDAK diisi (dan kenapa) — lihat juga docs/data/workflow-fundamental.md:
 
 * `altman_z` — Z" butuh modal kerja dan saldo laba (retained earnings).
   Modal kerja ada di 3 dari 398 emiten yang kosong, saldo laba tak pernah

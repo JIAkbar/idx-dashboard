@@ -7,7 +7,7 @@ sampai habis 300-300-sisanya"*
 
 Dokumen ini mencatat **apa yang berubah dan kenapa**, supaya rombakan CI
 menyusul tidak dimulai dari tebakan. Status panen harian tetap dibaca dari
-`docs/status-panen.md`; yang di sini keputusannya.
+`docs/panen/status-panen.md`; yang di sini keputusannya.
 
 ---
 

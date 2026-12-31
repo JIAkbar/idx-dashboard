@@ -413,7 +413,7 @@ def sesi(maks: int = 512):
 # Berapa kali satu permintaan dicoba ulang saat KONEKSINYA yang gagal — bukan
 # saat server menolak. Ditambahkan 30 Agu 2026 sesudah satu
 # `ConnectionResetError(10054)` menjatuhkan seluruh langkah broker di
-# JALANKAN_BUKA_LAPTOP.bat: traceback penuh tercetak ke layar, `.bat` menelannya
+# scripts/jalankan/JALANKAN_BUKA_LAPTOP.bat: traceback penuh tercetak ke layar, `.bat` menelannya
 # dengan "(broker gagal - lanjut)", dan hari itu tak terpanen tanpa ada yang
 # mencatat apa pun. Reset koneksi hampir selalu sesaat — sisi server menutup
 # koneksi keep-alive yang dikira masih hidup — jadi mencoba lagi biasanya

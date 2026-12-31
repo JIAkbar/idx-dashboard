@@ -11,13 +11,13 @@ REM
 REM  Kenapa jalur lokal: IDX memblokir IP datacenter (403) - workflow awan
 REM  "Update IDX Dashboard" gagal terus karena itu; dari IP rumahan lolos.
 REM  CATATAN PUSH (koreksi pengawas 27 Agu): baris-baris berkas ini sendiri
-REM  tidak push, TAPI langkah [A] memanggil JALANKAN_OTOMATIS.bat yang di
+REM  tidak push, TAPI langkah [A] memanggil scripts/jalankan/JALANKAN_OTOMATIS.bat yang di
 REM  ujungnya push - jadi AKIBAT BERSIH tiap login: panen, commit, PUSH.
 REM  Keputusan Johan 27 Agu: perilaku ini DIBIARKAN (konsisten runner malam).
 REM  Kunci ganda: pipeline lain sedang jalan -> keluar, jangan tumpang
 REM  tindih - terutama token Stockbit SATU RANTAI.
 
-cd /d "%~dp0"
+cd /d "%~dp0..\..\"
 REM Konsol Windows memakai encoding lama (cp1252); satu tanda panah atau
 REM minus Unicode di pesan cetak membunuh skripnya SEBELUM ia bekerja, dan
 REM baris "gagal - lanjut" di bawah menelan galatnya. Terukur 5 Sep 2026:
@@ -93,19 +93,19 @@ REM #245 (27 Sep 2026): kunci milik jalan yang sudah MATI dibuang dulu. Tanpa in
 REM kunci dari bat yang jendelanya ditutup membuat jalan berikutnya keluar tanpa
 REM memanen (24 Sep 2026). scripts\kunci_panen.py memeriksa proses yang hidup;
 REM kunci milik proses hidup TIDAK disentuh. Keluar 2 = kunci basi dihapus.
-if not exist "%~dp0.panen.lock" goto kunci_tak_ada
+if not exist "%~dp0..\..\.panen.lock" goto kunci_tak_ada
 "%PYEXE%" scripts\kunci_panen.py --bersihkan-basi
 if errorlevel 2 set KUNCI_BASI=1
 :kunci_tak_ada
-if exist "%~dp0.panen.lock" (
+if exist "%~dp0..\..\.panen.lock" (
   echo Pipeline lain sedang jalan - .panen.lock ada - keluar.
   goto keluar_terkunci
 )
-mkdir "%~dp0.panen.lock" 2>nul
+mkdir "%~dp0..\..\.panen.lock" 2>nul
 REM #238 A: berkas ringkasan jalan ini - satu baris "GAGAL: ..." per langkah gagal.
 for /f %%t in ('call "%PYEXE%" -c "import datetime;print(datetime.date.today().isoformat())"') do set TGL_RINGKAS=%%t
-set "RINGKAS=%~dp0logs\ringkasan_panen_buka_laptop_%TGL_RINGKAS%.txt"
-if not exist "%~dp0logs" mkdir "%~dp0logs"
+set "RINGKAS=%~dp0..\..\logs\ringkasan_panen_buka_laptop_%TGL_RINGKAS%.txt"
+if not exist "%~dp0..\..\logs" mkdir "%~dp0..\..\logs"
 > "%RINGKAS%" echo PAPAN buka laptop - mulai %date% %time%
 if defined KUNCI_BASI call :gagal "kunci basi dari jalan sebelumnya dihapus - jalan itu mati sebelum selesai, datanya mungkin belum ter-commit"
 
@@ -187,7 +187,7 @@ if "%1"=="auto" (
   echo   Mode otomatis - tak ada yang bisa menekan tombol. Berhenti bersih.
   call :gagal "TOKEN STOCKBIT MATI - semua langkah Stockbit tidak dijalankan, perlu semai ulang"
   if defined RINGKAS "%PYEXE%" scripts\ringkas_panen.py "%RINGKAS%" "Panen Buka Laptop"
-  rmdir "%~dp0.panen.lock" 2>nul
+  rmdir "%~dp0..\..\.panen.lock" 2>nul
   exit /b 0
 )
 pause
@@ -230,7 +230,7 @@ REM cmd menelan karakter "kurang-dari" di for /f sebagai redirection
 REM ("- was unexpected at this time", uji sadar 27 Agu).
 REM -- ENAM varian, bukan dua belas. Ketetapan Johan 1 Sep 2026: "tidak
 REM -- perlu harvest 12 varian cukup 6 varian saja ... net dihitung dari
-REM -- gross dan sudah ada SOP nya" (docs/desain-broker-summary.md:26 --
+REM -- gross dan sudah ada SOP nya" (docs/desain/desain-broker-summary.md:26 --
 REM -- "NET = beli - jual, dihitung di klien").
 REM --
 REM -- Dibuktikan sebelum dibuang, bukan diasumsikan: 19.888 dari 19.944
@@ -406,7 +406,7 @@ if errorlevel 1 call :gagal "siapkan seasonality"
 REM -- Profil: SEBULAN SEKALI, ketetapan Johan 1 Sep 2026 ("keystat dan
 REM -- profile cukup 1 bulan sekali"). Keystats dan info TIDAK lagi bulanan:
 REM -- sejak 13 Sep 2026 (#182 A, keputusan Johan) keduanya sengaja dipanen
-REM -- tiap sore oleh JALANKAN_PANEN_SORE.bat, karena rasio yang bergerak
+REM -- tiap sore oleh scripts/jalankan/JALANKAN_PANEN_SORE.bat, karena rasio yang bergerak
 REM -- mengikuti harga (P/BV, P/S, kelompok laba TTM) dibaca dari keystats.
 REM -- Log sore 11-12 Sep 2026: nol penolakan Stockbit di tiga jalan harian.
 REM -- Blok ini tetap memanggil keduanya saat profil jatuh tempo; kalau hari
@@ -417,7 +417,7 @@ REM -- berkas penanda tak-terlacak di akar repo, yang tak ada di ruang kerja
 REM -- lain sehingga gerbangnya selalu terbuka. Tetap berbasis umur, bukan
 REM -- nomor tanggal, supaya laptop yang tak dibuka di awal bulan kebagian.
 REM -- Jamnya PROFIL, bukan keystats: keystats dan info juga dipanen tiap
-REM -- sore oleh JALANKAN_PANEN_SORE.bat (antrean #182), jadi umur keduanya
+REM -- sore oleh scripts/jalankan/JALANKAN_PANEN_SORE.bat (antrean #182), jadi umur keduanya
 REM -- selalu 0-1 hari dan tak akan pernah membuka blok ini. Profil hanya
 REM -- dipanen di sini, jadi jam keystats akan membekukannya selamanya.
 "%PYEXE%" scripts\gerbang_bulanan.py profil_stockbit 28
@@ -578,7 +578,7 @@ if not "%1"=="auto" pause
 goto :eof
 
 :akhir
-rmdir "%~dp0.panen.lock" 2>nul
+rmdir "%~dp0..\..\.panen.lock" 2>nul
 if not "%1"=="auto" pause
 REM Push yang gagal 3 kali (#198 A) wajib terlihat di Task Scheduler.
 if defined PUSH_GAGAL exit /b 1

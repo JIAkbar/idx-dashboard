@@ -1,6 +1,6 @@
 # Panen kabar SAJA — cadangan RUMAHAN untuk cron awan (#138).
 #
-# Kenapa terpisah dari JALANKAN_OTOMATIS.bat: harga (IHSG/OHLC/PDF IDX) cukup
+# Kenapa terpisah dari scripts/jalankan/JALANKAN_OTOMATIS.bat: harga (IHSG/OHLC/PDF IDX) cukup
 # sekali sehari sore, tapi berita berubah tiap jam — menunggu jadwal harga
 # berarti kabar bisa basi 10+ jam.
 #

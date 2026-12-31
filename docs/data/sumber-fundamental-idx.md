@@ -17,7 +17,7 @@ runner/datacenter). Hasilnya mengubah beberapa anggapan lama.
 Bandingkan: dasbor SPLE memanggil endpoint broker yang sama lewat Netlify
 Function dan menerima **`IDX API 403`** — IP datacenter diblokir. Jalur kita
 lewat mesin rumahan justru terbuka. Ini pola yang sudah dikenal di proyek ini
-(GitHub Actions diblokir, `JALANKAN_OTOMATIS.bat` lokal jalan).
+(GitHub Actions diblokir, `scripts/jalankan/JALANKAN_OTOMATIS.bat` lokal jalan).
 
 ---
 
@@ -109,7 +109,7 @@ Berguna untuk melengkapi metadata emiten yang sekarang diambil dari Yahoo.
 ## 4. Yang perlu diperhatikan sebelum memanen
 
 - **Jangan dari runner/datacenter.** Terbukti diblokir. Panen wajib dari
-  `JALANKAN_OTOMATIS.bat` di mesin rumahan.
+  `scripts/jalankan/JALANKAN_OTOMATIS.bat` di mesin rumahan.
 - **Sopan santun sama seperti Yahoo**: satu permintaan pada satu waktu, jeda
   acak, backoff yang menghormati penolakan. 777 berkas × ~300 KB ≈ 230 MB
   sekali panen penuh — hanya perlu diulang saat ada rilis kuartalan baru,

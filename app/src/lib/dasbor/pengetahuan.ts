@@ -9,12 +9,12 @@
  * tanpa saling menabrak — penyambungannya (mis. dipanggil sebagai jalur
  * cadangan sebelum "tak paham") dikerjakan di tempat lain.
  *
- * Isi diserap dari (bukan dikarang): `docs/pedoman-harga-bei.md` +
+ * Isi diserap dari (bukan dikarang): `docs/data/pedoman-harga-bei.md` +
  * `lib/fraksiHarga.ts` (fraksi & ARA/ARB — dicek keduanya cocok, tak ada
  * selisih), `docs/rencana-berjalan.md` bagian "Keputusan yang sudah
  * diambil" (jenjang, kurasi, kredit, istilah broker summary), `menu.ts`
  * (ringkasan tiap halaman), `ambangPasar.json` + `ringkasHarian.ts`
- * (kalibrasi ambang "menguat kuat"), dan `docs/sumber-fundamental-idx.md`
+ * (kalibrasi ambang "menguat kuat"), dan `docs/data/sumber-fundamental-idx.md`
  * (sumber data). Angka yang tak ditemukan di sumbernya SENGAJA tak ditulis
  * — kalimat tanpa angka lebih baik daripada angka yang tak terverifikasi.
  */
@@ -190,7 +190,7 @@ export const PENGETAHUAN: Entri[] = [
     keLabel: 'Buka Beranda',
   },
 
-  // ── Aturan bursa (docs/pedoman-harga-bei.md + lib/fraksiHarga.ts) ───────
+  // ── Aturan bursa (docs/data/pedoman-harga-bei.md + lib/fraksiHarga.ts) ───────
   {
     id: 'fraksi-harga',
     kunci: ['fraksi', 'tick', 'tick size', 'kelipatan harga'],
@@ -296,7 +296,7 @@ export const PENGETAHUAN: Entri[] = [
       'dari IDX sendiri sering kosong, terutama sebelum 2025.',
   },
   {
-    // Sumber jadwal: docs/PIPELINE-DATA.md — lapis utama (PC lokal) jalan
+    // Sumber jadwal: docs/panen/PIPELINE-DATA.md — lapis utama (PC lokal) jalan
     // 18:30 WIB, cadangan GitHub Actions 20:00 WIB kalau lapis utama gagal.
     // Bursa tutup 16:15 WIB, jadi "kenapa data hari ini belum ada" wajar
     // ditanya sebelum sore.

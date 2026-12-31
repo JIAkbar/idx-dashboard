@@ -17,7 +17,7 @@ dibuang lapisannya, bukan kemampuan menghitungnya.
 
 Kenapa ada (18 Agu 2026, task diskret-kuartal): Johan -- "diskret saja biar
 bisa dibandingkan antar kuartal". Laporan interim resmi IDX itu KUMULATIF
-(TW2 = Jan-Jun, bukan Apr-Jun saja) -- lihat docs/sumber-fundamental-idx.md
+(TW2 = Jan-Jun, bukan Apr-Jun saja) -- lihat docs/data/sumber-fundamental-idx.md
 bagian JEBAKAN, dan `panen_keuangan_idx.py` baris 46-53. Nol permintaan
 jaringan -- murni pembagian dari apa yang sudah dipanen.
 

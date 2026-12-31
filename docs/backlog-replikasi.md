@@ -9,7 +9,7 @@ menu-menu nya"*
 Sumber tiap baris: `docs/riset/tradersaham-bongkar.md` ·
 `docs/riset/whales-bongkar.md` · `docs/riset/gedanggoreng-bongkar.md`.
 Kolom **Lokasi** memakai rute nyata dari `PETA_MENU_KUNCI`
-(`app/src/lib/aksesHalaman.ts`), kolom **Bahan** dari `docs/status-panen.md`.
+(`app/src/lib/aksesHalaman.ts`), kolom **Bahan** dari `docs/panen/status-panen.md`.
 
 **Status**: `BELUM ADA` · `ADA — IMPROVE` · `SETARA` · `TIDAK PERLU`
 **Prioritas**: `P1` bahan sudah di cakram · `P2` perlu panen baru ·

@@ -43,7 +43,7 @@ berapa % pick yang tercapai — akuntabilitas analisa, bukan cuma kumpulan ide.
 Beda jalur dari Harian/Mingguan/Bulanan: satu emiten dibahas mendalam lintas
 waktu (PCD, arus broker per hari, skenario teknikal), bukan banyak emiten
 dalam satu edisi. Kode edisi lama `BA-<TICKER>-<ddmmyy>-E01`, edisi baru
-`DD-<TICKER>-<ddmmyy>-E01`. Rincian: `docs/produksi-edisi.md` §4.
+`DD-<TICKER>-<ddmmyy>-E01`. Rincian: `docs/edisi/produksi-edisi.md` §4.
 
 Diganti nama dari "Bedah Arus Saham" jadi **Deep Dive** 21 Agu 2026 (perintah
 Johan) — "Bedah" ambigu dengan halaman web Bedah Emiten (analisa fundamental

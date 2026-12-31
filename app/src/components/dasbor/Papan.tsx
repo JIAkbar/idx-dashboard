@@ -7,7 +7,7 @@ const RIAK_DUR = 0.28
 
 /**
  * Papan split-flap — tiap karakter angka jadi satu kartu .flap, pemisah ribuan
- * dan koma memakai varian .sym. Port docs/design-lantai-bursa-reimagined.html
+ * dan koma memakai varian .sym. Port docs/desain/design-lantai-bursa-reimagined.html
  * baris 121-129 (animasi flip + jeda bertahap per kartu ada di CSS).
  *
  * Riak (#3): saat `nilai` BERUBAH (bukan saat mount pertama — itu jatah

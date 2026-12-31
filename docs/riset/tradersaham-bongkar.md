@@ -32,7 +32,7 @@ screener/msci-candidates}` · `/ipo/{listings,stats,underwriters}` ·
 Kesimpulan awal "broker summary di situ masih teaser" **SALAH**. Bongkar
 pasif hanya melihat bundle untuk pengguna tanpa login; halaman **Stock
 Profiler** (BETA, Premium) memuat persis tiga layar yang dicatat di
-`docs/desain-broker-summary.md`: tabel Broker Summary Net/Gross, Market Flow
+`docs/desain/desain-broker-summary.md`: tabel Broker Summary Net/Gross, Market Flow
 (Foreign/Regular/Nego/UW/5%), Broker Flow (Smart Money/Whale/Smart
 Retail/Retail), grafik kumulatif per broker vs harga, 6 Month Floor Price, dan
 strip Group Score. Yang terbaca dari luar cuma pintu masuknya.

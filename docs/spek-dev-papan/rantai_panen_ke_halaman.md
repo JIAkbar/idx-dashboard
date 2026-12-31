@@ -1,6 +1,6 @@
 # Rantai Panen ke Halaman PAPAN: Peta Lengkap dan Titik Putusnya
 
-Disusun 29 Agustus 2026. Semua angka kesegaran di dokumen ini dibaca ulang langsung dari isi berkas pada pagi 29 Agustus, bukan disalin dari `docs/status-panen.md`.
+Disusun 29 Agustus 2026. Semua angka kesegaran di dokumen ini dibaca ulang langsung dari isi berkas pada pagi 29 Agustus, bukan disalin dari `docs/panen/status-panen.md`.
 
 **Jawaban singkat untuk pertanyaan Johan.** Rantainya bukan satu pipa, melainkan **dua pipa paralel yang cakupannya berbeda** dan tidak saling menutupi: GitHub Actions di runner rumah (10 langkah, cron 18:30 WIB hari kerja) dan tiga berkas `.bat` di Task Scheduler (belasan langkah lain, ONLOGON dan 18:00). Sebagian besar rantai memang jalan. Yang membuat halaman terasa "tidak nyambung" ada tiga sebab konkret: (a) sembilan baris di ketiga `.bat` mengandung byte BACKSPACE menggantikan huruf `b`, sehingga lima pembangun turunan tidak pernah benar benar dipanggil sejak baris itu ditulis, dan justru baris itulah yang ditulis untuk memperbaiki keluhan Johan 28 Agustus; (b) gerbang kesegaran CI hanya memeriksa satu berkas turunan dari belasan yang ada, jadi CI tetap hijau walau turunan lain basi; (c) kegagalan di dalam `.bat` ditelan pola `if errorlevel 1 echo ... - lanjut`, jadi gagal tidak meninggalkan jejak merah di mana pun.
 
@@ -45,10 +45,10 @@ Diurut dari yang paling putus. Kolom "Isi terakhir" memakai stempel di dalam ber
 
 | Halaman | Berkas yang dibutuhkan | Pembangun | Pemicu | Isi terakhir | Status rantai |
 |---|---|---|---|---|---|
-| Broker Summary tab Flow (Aliran Investor) | `aliran_investor.json` | `scripts/bangun_aliran_investor.py` | **tidak ada**. Satu satunya baris pemanggil ada di `JALANKAN_PANEN_SORE.bat:78` dan `JALANKAN_BUKA_LAPTOP.bat`, dan baris itu rusak | ruas `akhir` = **2026-08-27** | **PUTUS**, terlihat pembaca |
-| Kuli Papan | `bidoffer.json` | `scripts/bangun_bidoffer.py` | sama, `JALANKAN_PANEN_SORE.bat:80` rusak | ruas `tanggal` = **2026-08-27**, 833 emiten | **PUTUS**, terlihat pembaca |
-| Kalkulator (cadangan harga), kamusEmiten, tanyaPapan | `harga_terakhir.json` | `scripts/bangun_harga_terakhir.py` | sama, `JALANKAN_PANEN_SORE.bat:82` rusak | `bulan` = `2026-08`, mtime 28 Agu 21:31 | otomasi **PUTUS**, isi kebetulan segar karena dijalankan tangan |
-| Konsumen `app/src/lib/dasbor/rezimPasar.ts` | `rezim_pasar.json` | `scripts/bangun_rezim_pasar.py` | sama, baris di `JALANKAN_BUKA_LAPTOP.bat` dan `JALANKAN_OTOMATIS.bat` bagian `[6/8]` rusak | `dibangun` = **2026-08-28** | otomasi **PUTUS**, isi kebetulan segar |
+| Broker Summary tab Flow (Aliran Investor) | `aliran_investor.json` | `scripts/bangun_aliran_investor.py` | **tidak ada**. Satu satunya baris pemanggil ada di `scripts/jalankan/JALANKAN_PANEN_SORE.bat:78` dan `scripts/jalankan/JALANKAN_BUKA_LAPTOP.bat`, dan baris itu rusak | ruas `akhir` = **2026-08-27** | **PUTUS**, terlihat pembaca |
+| Kuli Papan | `bidoffer.json` | `scripts/bangun_bidoffer.py` | sama, `scripts/jalankan/JALANKAN_PANEN_SORE.bat:80` rusak | ruas `tanggal` = **2026-08-27**, 833 emiten | **PUTUS**, terlihat pembaca |
+| Kalkulator (cadangan harga), kamusEmiten, tanyaPapan | `harga_terakhir.json` | `scripts/bangun_harga_terakhir.py` | sama, `scripts/jalankan/JALANKAN_PANEN_SORE.bat:82` rusak | `bulan` = `2026-08`, mtime 28 Agu 21:31 | otomasi **PUTUS**, isi kebetulan segar karena dijalankan tangan |
+| Konsumen `app/src/lib/dasbor/rezimPasar.ts` | `rezim_pasar.json` | `scripts/bangun_rezim_pasar.py` | sama, baris di `scripts/jalankan/JALANKAN_BUKA_LAPTOP.bat` dan `scripts/jalankan/JALANKAN_OTOMATIS.bat` bagian `[6/8]` rusak | `dibangun` = **2026-08-28** | otomasi **PUTUS**, isi kebetulan segar |
 | Screener, Watchlist, Bedah | `data-idx/json/kartu/*.json` | `scripts/riset/kartu_analisa.py --semua --tulis` | `panen-harian-rumah.yml` + dua `.bat` | `kartu/BBCA.json` ruas `tgl` = **2026-08-27** sementara OHLC sudah 28 | **RAPUH**, gerbang CI sudah merah |
 | Halaman fundamental non harga (Screener, Stock Detail) *(pemetaan halaman: DUGAAN)* | `fundamental/*.json` ruas `sector`, `eps`, `pe`, `der`, `roe`, `f_score` | `fetch_fundamental` lewat `.github/workflows/update-fundamental.yml` | cron `0 23 28-31 * *` **tidak menyala sejak 31 Juli**, 29 hari | ruas `updated` = **2026-08-17 13:37**, tanggal yang tidak cocok dengan run CI mana pun | **PUTUS** |
 | Profil emiten, pengendali *(pemetaan halaman: DUGAAN)* | `profil/`, `profil_stockbit/`, `pengendali.json` | `panen_profil_idx.py`, `panen_profil_stockbit.py`, `panen_pengendali.py` | **nihil** di seluruh `.yml` dan `.bat` | 22 Agu, 23 Agu, 20 Agu | **PUTUS** |
@@ -62,7 +62,7 @@ Diurut dari yang paling putus. Kolom "Isi terakhir" memakai stempel di dalam ber
 | Neo Papan (8 tab) | `neoPapanData`, `ohlcv_stockbit/`, `kepemilikan/` | beragam | beragam | cache peramban tanpa batas umur | **RAPUH**, lihat butir 5 dan 6 di bawah |
 | Halaman pemakai rasio Stockbit | `keystats_stockbit/`, `info_stockbit/` | `panen_keystats_stockbit.py`, `panen_info_stockbit.py` | dua `.bat`, gagal ditelan `errorlevel` | `dipanen_pada` = **2026-08-23**, enam hari | **RAPUH** |
 | BadgeRapor | `data-idx/json/bt/` | `scripts/riset/bt_papan.py` | tangan, alat riset | mtime 26 Agu | RAPUH **by design**, tanpa penanda umur di layar |
-| Statistik Berkala mingguan dan bulanan | `ws_*.json`, `ms_*.json`, `index_weekly.json`, `index_monthly.json` | `parse_idx_weekly.py`, `parse_idx_monthly.py` | `JALANKAN_BUKA_LAPTOP.bat:40` memanggil `JALANKAN_OTOMATIS.bat`, langkah `[3/8]` dan `[3b/8]` | mtime **28 Agu 18:50**, tiga menit sesudah task ONLOGON sukses | **TERSAMBUNG** |
+| Statistik Berkala mingguan dan bulanan | `ws_*.json`, `ms_*.json`, `index_weekly.json`, `index_monthly.json` | `parse_idx_weekly.py`, `parse_idx_monthly.py` | `scripts/jalankan/JALANKAN_BUKA_LAPTOP.bat:40` memanggil `scripts/jalankan/JALANKAN_OTOMATIS.bat`, langkah `[3/8]` dan `[3b/8]` | mtime **28 Agu 18:50**, tiga menit sesudah task ONLOGON sukses | **TERSAMBUNG** |
 | Beranda, kartu Ringkasan Pasar | `index.json` + berkas per hari | `parse_idx_pdf.py`, `panen_ihsg.py` | `update-rumah.yml` dan CI harian | segar | TERSAMBUNG, **tetapi labelnya salah**, lihat butir 1 dan 2 |
 | Stock Detail bagian harga | `fundamental/*.json` ruas `last_price`, `prev_close` | `segarkan_harga_fundamental.py` | CI langkah 3b, tiap hari kerja | `last_price` BBCA 6400, cocok bar OHLC terakhir | **TERSAMBUNG** |
 
@@ -81,7 +81,7 @@ Dideklarasikan di `app/src/lib/dasbor/dataHarian.ts:25`. Penulisnya `scripts/par
 Yang dilihat pemakai: badge "angka sementara" di IndeksDunia, SektorIndeks, TopBroker, dan TopStocks saat ini benar, tetapi hanya karena kebetulan membaca berkas per hari. Kode baru mana pun yang mengikuti tipe `TanggalIndex` akan diam diam tidak pernah menyalakan badge itu, tanpa galat TypeScript karena ruasnya opsional.
 
 **3. Sembilan baris `.bat` berisi byte BACKSPACE, lima pembangun mati senyap.**
-`JALANKAN_PANEN_SORE.bat:78,80,82` (tiga), `JALANKAN_BUKA_LAPTOP.bat` (lima), `JALANKAN_OTOMATIS.bat` bagian `[6/8]` (satu). Byte `0x08` menggantikan garis miring balik tepat sebelum `bangun_`, sehingga perintah nyatanya `python "scripts<BACKSPACE>angun_aliran_investor.py"`.
+`scripts/jalankan/JALANKAN_PANEN_SORE.bat:78,80,82` (tiga), `scripts/jalankan/JALANKAN_BUKA_LAPTOP.bat` (lima), `scripts/jalankan/JALANKAN_OTOMATIS.bat` bagian `[6/8]` (satu). Byte `0x08` menggantikan garis miring balik tepat sebelum `bangun_`, sehingga perintah nyatanya `python "scripts<BACKSPACE>angun_aliran_investor.py"`.
 Bukti tambahan yang muncul saat menulis dokumen ini: grep pola `bangun_harga_terakhir` ke seluruh repo tidak menemukan satu pun `.bat`, hanya docstring skrip dan dokumen. Itu justru konfirmasi, bukan bantahan, karena teks di `.bat` sudah bukan `bangun_` lagi melainkan `angun_`.
 Yang dilihat pemakai: Broker Summary tab Flow dan Kuli Papan menampilkan tanggal **27 Agustus** padahal 962 emiten sudah punya bar 28 Agustus. Ini persis keluhan Johan 28 Agustus, dan baris yang rusak itu adalah baris yang ditulis untuk memperbaikinya.
 
@@ -135,7 +135,7 @@ Tidak dipanggil dari mana pun, dan grep `tinjauan_deepdive` di `app/` nol hasil.
 ## 4. Yang GUGUR, jangan diperiksa ulang
 
 **GUGUR 1. "Parser mingguan dan bulanan putus sejak jadwal dimatikan 27 Agustus."**
-Salah. Rantainya hidup lewat jalur yang tidak dibuka pemeriksa: `JALANKAN_BUKA_LAPTOP.bat:40` memanggil `call JALANKAN_OTOMATIS.bat auto`, dan `JALANKAN_OTOMATIS.bat` langkah `[3/8]` dan `[3b/8]` memanggil `parse_idx_weekly.py --semua` dan `parse_idx_monthly.py --semua`. Bukti: `PAPAN-BukaLaptop` sukses 28 Agustus 18:48 dengan `LastTaskResult=0`, `index_weekly.json` bermtime 28 Agustus 18:50:38, `index_monthly.json` 18:50:54, dan `git log -- data-idx/json/index_weekly.json` memuat commit "data: update IDX 28-Aug-26" pukul 18:51:23.
+Salah. Rantainya hidup lewat jalur yang tidak dibuka pemeriksa: `scripts/jalankan/JALANKAN_BUKA_LAPTOP.bat:40` memanggil `call scripts/jalankan/JALANKAN_OTOMATIS.bat auto`, dan `scripts/jalankan/JALANKAN_OTOMATIS.bat` langkah `[3/8]` dan `[3b/8]` memanggil `parse_idx_weekly.py --semua` dan `parse_idx_monthly.py --semua`. Bukti: `PAPAN-BukaLaptop` sukses 28 Agustus 18:48 dengan `LastTaskResult=0`, `index_weekly.json` bermtime 28 Agustus 18:50:38, `index_monthly.json` 18:50:54, dan `git log -- data-idx/json/index_weekly.json` memuat commit "data: update IDX 28-Aug-26" pukul 18:51:23.
 Pelajaran metodologis: grep hanya ke `.yml` tidak cukup, karena satu `.bat` memanggil `.bat` lain.
 
 **GUGUR 2. "Seluruh delapan tab Neo Papan tidak menampilkan tanggal."**
@@ -143,7 +143,7 @@ Terlalu luas. `TransaksiTab.tsx:208` dan `StalkerTab.tsx:400` menampilkannya. Kl
 
 **GUGUR 3. "Komentar `vite.config.ts` benar, hosting menyajikan folder apa adanya."**
 Komentarnya memang basi, tetapi persoalannya sudah diselesaikan di tempat lain yang tidak disebut komentar itu. `app/package.json` menjalankan `tsc -b && vite build && node scripts/copy-static-data.mjs`, dan skrip itu menyalin `data-idx/json`, `data-idx/radar`, serta `arus-pasar/keluaran` ke `app/dist` sebelum Vercel membekukan keluaran. Diuji langsung ke produksi: `daftar_emiten.json` balas JSON asli, `broker_tahunan/BBCA/2020.json` balas 942.805 byte JSON, PDF di `arus-pasar/keluaran` balas PDF asli. Rewrite catch all `/(.*)` di `vercel.json` tidak menimpa berkas statis nyata.
-Catatan konflik yang perlu Johan tahu: satu pemeriksa menambahkan bahwa `app/public/data-idx/` tidak ada di disk dan `docs/status-panen.md:47-49` mengaku build Vercel belum pernah diuji. Dua duanya benar sebagai fakta, tetapi tidak relevan sebagai bantahan, karena mekanismenya bukan `public/` melainkan `copy-static-data.mjs`. Bukti `curl` ke URL produksi lebih kuat daripada dokumen yang mengaku belum menguji.
+Catatan konflik yang perlu Johan tahu: satu pemeriksa menambahkan bahwa `app/public/data-idx/` tidak ada di disk dan `docs/panen/status-panen.md:47-49` mengaku build Vercel belum pernah diuji. Dua duanya benar sebagai fakta, tetapi tidak relevan sebagai bantahan, karena mekanismenya bukan `public/` melainkan `copy-static-data.mjs`. Bukti `curl` ke URL produksi lebih kuat daripada dokumen yang mengaku belum menguji.
 
 **GUGUR 4. "Runner CI bergantung pada jendela Claude atau sesi login Johan menyala."**
 `Get-Service actions.runner.JIAkbar-idx-dashboard.papan-JOHANDUOS` mengembalikan `Status=Running`, `StartType=Automatic`. Ia service, bukan aplikasi interaktif. Tetap bergantung PC menyala, tetapi tidak bergantung Johan login.
@@ -163,7 +163,7 @@ Ganti byte `0x08` dengan garis miring balik. Ini satu perintah, bukan penulisan 
 
 ```bash
 python -c "
-for f in ['JALANKAN_PANEN_SORE.bat','JALANKAN_BUKA_LAPTOP.bat','JALANKAN_OTOMATIS.bat']:
+for f in ['scripts/jalankan/JALANKAN_PANEN_SORE.bat','scripts/jalankan/JALANKAN_BUKA_LAPTOP.bat','scripts/jalankan/JALANKAN_OTOMATIS.bat']:
     b=open(f,'rb').read()
     n=b.count(b'\x08')
     open(f,'wb').write(b.replace(b'\x08', b'\\\\'))
@@ -175,7 +175,7 @@ for f in ['JALANKAN_PANEN_SORE.bat','JALANKAN_BUKA_LAPTOP.bat','JALANKAN_OTOMATI
 
 ```bash
 python -c "
-for f in ['JALANKAN_PANEN_SORE.bat','JALANKAN_BUKA_LAPTOP.bat','JALANKAN_OTOMATIS.bat']:
+for f in ['scripts/jalankan/JALANKAN_PANEN_SORE.bat','scripts/jalankan/JALANKAN_BUKA_LAPTOP.bat','scripts/jalankan/JALANKAN_OTOMATIS.bat']:
     print(f, open(f,'rb').read().count(b'\x08'))
 "
 ```
@@ -196,7 +196,7 @@ print('bidoffer:', json.load(open('data-idx/json/bidoffer.json',encoding='utf-8'
 
 Pola `if errorlevel 1 echo (... gagal - lanjut)` membuat setiap kegagalan tak berjejak. Ubah menjadi mengumpulkan penanda lalu keluar tidak nol di akhir, misalnya `if errorlevel 1 set GAGAL=1` di tiap langkah dan `if defined GAGAL exit /b 1` di baris terakhir.
 
-**Kriteria terima**: sesudah sengaja merusak nama satu skrip, `JALANKAN_PANEN_SORE.bat & echo KODE=%ERRORLEVEL%` harus mencetak `KODE=1`, bukan `KODE=0`.
+**Kriteria terima**: sesudah sengaja merusak nama satu skrip, `scripts/jalankan/JALANKAN_PANEN_SORE.bat & echo KODE=%ERRORLEVEL%` harus mencetak `KODE=1`, bukan `KODE=0`.
 
 ### Langkah 3. Perluas `cek_kesegaran.py` ke seluruh turunan
 

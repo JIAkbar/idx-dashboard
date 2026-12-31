@@ -194,7 +194,7 @@ sebelum menulis"*.
 | Ambang koreksi 2× | Beda di bawah itu treasury/waktu potret (101 emiten). Angka yang sama dipakai `shares_masuk_akal()` |
 | `float_shares` tak diskalakan | `floatShares` Yahoo tak konsisten basisnya; `float_pct` memilih basis yang jatuh di 0–100%, sisanya `null` |
 
-Rinciannya: `docs/workflow-fundamental.md` A0d · Papan Pekerjaan #180–183 di
+Rinciannya: `docs/data/workflow-fundamental.md` A0d · Papan Pekerjaan #180–183 di
 `docs/jejak-permintaan.md`.
 
 **Sisa yang sengaja dibiarkan** (bukan lupa): `market_cap` kosong di 13 emiten
@@ -332,7 +332,7 @@ lilin/volume) — total 291 (dari 284).
 Urutan kerja berikutnya yang disepakati: **#169 (halaman baru dari SPLE)**
 lalu **#170 (penyeragaman kendali)**.
 
-### #169 — Lanjutkan jalur SPLE → `docs/workflow-fundamental.md`
+### #169 — Lanjutkan jalur SPLE → `docs/data/workflow-fundamental.md`
 
 ⚠️ **Bukan rencana baru.** Riset SPLE sudah selesai dan rencananya sudah
 tertulis lengkap sejak 16 Agu pagi — jangan menyusunnya ulang:
@@ -343,7 +343,7 @@ tertulis lengkap sejak 16 Agu pagi — jangan menyusunnya ulang:
 | `docs/riset/sple/metodologi-sple-info.md` | Rumus mereka: entry/SL/TP, screener M/V/T, harmonic (BC/AB 0,382–0,886), 4 preset + angka backtest |
 | `docs/riset/sple/banding-fitur.md` | PAPAN vs SPLE + kolom ketersediaan data kita |
 | `docs/riset/sple/*.png` | 12 tangkapan layar tiap section |
-| `docs/workflow-fundamental.md` | **Rencana kerjanya**: jalur A (fundamental → Bedah Emiten 12 section), B (metadata IDX), C (lubang lain) |
+| `docs/data/workflow-fundamental.md` | **Rencana kerjanya**: jalur A (fundamental → Bedah Emiten 12 section), B (metadata IDX), C (lubang lain) |
 
 **Rekonsiliasi 16 Agu malam — tiga fase ternyata sudah selesai** tanpa
 dokumennya diperbarui: **C1 berita** (`/kabar`), **C5 ringkasan naratif**
@@ -381,7 +381,7 @@ pun permintaan jaringan, dijalankan sesudah `fetch_fundamental.py`.
 `q_eps` dan `altman_z` **sengaja tidak diisi**: XBRL cuma punya satu periode
 kuartal dan itu kumulatif (mengisinya = menyebut EPS setengah tahun sebagai
 EPS satu kuartal), dan Altman butuh modal kerja + saldo laba yang belum
-dipanen. Jalan naiknya di `docs/workflow-fundamental.md` A0b.
+dipanen. Jalan naiknya di `docs/data/workflow-fundamental.md` A0b.
 
 **Yang belum ditutup dan perlu diputuskan:** OHLC kini punya data sampai
 **2026-08-18**, sementara `data-idx/json/index.json` (indeks harian dasbor)
@@ -393,7 +393,7 @@ hari bursa yang belum diketahui sisa dasbor. Perlu panen harian menyusul, atau
 
 > **SELESAI 18 Agustus 2026** untuk K1, K2, K3, K5, K8, K10 dan seluruh temuan
 > audit yang tak butuh keputusan baru. Hasil lengkap + apa yang sengaja tidak
-> dikerjakan: `docs/spek-kendali.md` bagian "Hasil gelombang #170".
+> dikerjakan: `docs/desain/spek-kendali.md` bagian "Hasil gelombang #170".
 >
 > **Masih menunggu Johan:** K4 (rentang Grup Konglomerat menghitung apa?),
 > K6 (kartu broksum — apa yang salah dari kartunya?), K7 (jalur data Radar,
@@ -695,7 +695,7 @@ tiap push adalah rilis produksi. Lihat `CLAUDE.md` bagian "Cara kerja & rilis".
 Sekalian: tiap tugas habis, tutup sesi dengan memperbarui **empat** tempat — CLAUDE.md,
 berkas ini, memori proyek, dan `kemampuan-*.md` lintas proyek.
 
-## 🗺️ Workflow pekerjaan → `docs/workflow-fundamental.md`
+## 🗺️ Workflow pekerjaan → `docs/data/workflow-fundamental.md`
 
 Temuan riset SPLE + uji endpoint IDX sudah disusun jadi rencana kerja
 bertahap: jalur A (fundamental → halaman Bedah Emiten), jalur B (metadata
@@ -717,13 +717,13 @@ Empat dari riset SPLE 16 Agu 2026 (`docs/riset/sple/README.md`):
 
 | # | Tugas | Kenapa |
 |---|---|---|
-| 151 | **Selidiki jalur IDX API untuk broker summary per emiten** (cakupan menyempit — lihat `docs/sumber-fundamental-idx.md`: level PASAR sudah terbukti bisa, per EMITEN belum ketemu) | Dasbor SPLE memakainya lewat dua Netlify Function (`broker-data`, `broker-market`) — jadi jalurnya ADA, berlawanan dengan catatan lama kita. Saat diuji balasannya `IDX API 403` (IP datacenter diblokir, persis masalah GitHub Actions kita). Panen kita jalan dari IP rumahan, jadi justru lebih mungkin berhasil. **Ini membuka #129** |
+| 151 | **Selidiki jalur IDX API untuk broker summary per emiten** (cakupan menyempit — lihat `docs/data/sumber-fundamental-idx.md`: level PASAR sudah terbukti bisa, per EMITEN belum ketemu) | Dasbor SPLE memakainya lewat dua Netlify Function (`broker-data`, `broker-market`) — jadi jalurnya ADA, berlawanan dengan catatan lama kita. Saat diuji balasannya `IDX API 403` (IP datacenter diblokir, persis masalah GitHub Actions kita). Panen kita jalan dari IP rumahan, jadi justru lebih mungkin berhasil. **Ini membuka #129** |
 | 152 | **Panen ruas pasar NEGO** (non-reguler) | SPLE menampilkannya sebagai "Bandar Flow": volume/value/frekuensi nego + rasio nego vs reguler. Ruasnya sudah ada di `GetStockSummary` yang kita panen tiap hari — tinggal dipakai |
 | 153 | Halaman bedah fundamental per emiten | Padanan sple-mf: Money Flow 5 langkah, Quality of Earnings, Valuation Verdict (PER & PBV terpisah + fair value), laporan keuangan 5 tahun. Data keuangan kita sudah 646 emiten |
 | ~~155~~ | ~~Grup Konglomerat di web kita~~ | ✅ Selesai 16 Agu — tab baru di Peta Investor, 11 grup / 82 emiten, **diturunkan dari nama pemegang saham KSEI** (`scripts/petakan_grup.py`), tiap chip menyimpan buktinya |
 | 154 | Peringatan konteks + tanggal metodologi di tiap halaman analitik | Yang membuat SPLE dipercaya bukan sinyalnya, tapi panduannya: rumus terbuka, perubahan bertanggal, keterbatasan diakui sendiri |
 
-Empat dari uji endpoint IDX 16 Agu 2026 (`docs/sumber-fundamental-idx.md`) —
+Empat dari uji endpoint IDX 16 Agu 2026 (`docs/data/sumber-fundamental-idx.md`) —
 **belum satu pun dipanen**, baru diuji bahwa endpointnya terbuka:
 
 | # | Tugas | Kenapa |
@@ -737,7 +737,7 @@ Tiga yang operasional:
 
 | # | Tugas | Keterangan |
 |---|---|---|
-| 148 | Daftarkan `JALANKAN_OTOMATIS.bat` ke Task Scheduler | Langkah panen harga (IHSG + OHLC emiten) sudah disisipkan sebagai langkah 5/7, tapi **berkas .bat masuk `.gitignore`** — perubahannya cuma ada di mesin ini. Sampai terdaftar, panen harian tetap manual |
+| 148 | Daftarkan `scripts/jalankan/JALANKAN_OTOMATIS.bat` ke Task Scheduler | Langkah panen harga (IHSG + OHLC emiten) sudah disisipkan sebagai langkah 5/7, tapi **berkas .bat masuk `.gitignore`** — perubahannya cuma ada di mesin ini. Sampai terdaftar, panen harian tetap manual |
 | 149 | Buktikan trigger notifikasi kurasi jalan | Tabel/RLS/trigger/lonceng sudah terpasang, tapi sengaja TIDAK dipicu di sesi ini: memicunya berarti mengirim kabar ke kontributor sungguhan. Cek lonceng setelah kurasi berikutnya; kalau kosong, periksa trigger `setoran_kabari_kurasi` |
 | 150 | Perluas cakupan laporan keuangan | Panen menghasilkan 646 dari 963 emiten. Sisanya kemungkinan tak punya laporan di Yahoo — perlu dipastikan mana yang memang kosong dan mana yang gagal ambil |
 
@@ -749,7 +749,7 @@ ketergantungan pada mesin rumahan untuk sebagian besar sumbernya:
 | Jalur | Sumber | Kenapa |
 |---|---|---|
 | **GitHub Actions** (awan, selalu hidup) | Kontan — dan media lain yang RSS-nya terbuka | Tak ada blokir IP; feed publik biasa. Jalan walau komputer Johan mati |
-| **Mesin rumahan** (`JALANKAN_OTOMATIS.bat` / `panen_kabar.ps1`) | IDX berita, IDX pengumuman emiten, IPOT News + arsip IPOT | Endpoint IDX **403 dari IP datacenter**; ini yang tak bisa pindah ke awan |
+| **Mesin rumahan** (`scripts/jalankan/JALANKAN_OTOMATIS.bat` / `panen_kabar.ps1`) | IDX berita, IDX pengumuman emiten, IPOT News + arsip IPOT | Endpoint IDX **403 dari IP datacenter**; ini yang tak bisa pindah ke awan |
 
 **Keputusan 16 Agu (sore): CNBC Indonesia & detikFinance DICABUT.** Feed CNBC
 beralamat `/market/rss` tapi isinya campur berita umum, dan menyaring judul
@@ -819,7 +819,7 @@ didahulukan daripada fitur baru mana pun.
 
 ### 🧭 Jalur fundamental (replikasi SPLE) — belum dimulai satu pun
 
-Rencana lengkapnya di `docs/workflow-fundamental.md` (jalur A fundamental →
+Rencana lengkapnya di `docs/data/workflow-fundamental.md` (jalur A fundamental →
 halaman Bedah Emiten 12 section, B metadata resmi IDX, C lubang lain).
 Riset sumbernya di `docs/riset/sple/`. Dicatat di sini supaya tak hilang
 jejaknya selagi kita menambal admin:
@@ -996,7 +996,7 @@ Lihat #143 untuk pilihan jalurnya.
 | Toggle tema | Satu ikon di rail; mode "sistem" tetap hidup di kode |
 | Pengumuman | Tanpa UI admin, ditulis ke DB saat diminta |
 | Transkripsi orderbook | **Tetap manual** (opsi A, #143) — dilakukan Claude di sesi, tidak dipindah ke API berbayar dan tidak dibebankan ke kontributor. Konsekuensinya tiap edisi butuh satu sesi |
-| Prosedur produksi | Runbook lengkap per jenis edisi: `docs/produksi-edisi.md` |
+| Prosedur produksi | Runbook lengkap per jenis edisi: `docs/edisi/produksi-edisi.md` |
 | Pembekuan otomatis | Diukur dari **kehadiran** (`max(dibuat_pada)` setoran apa pun statusnya), bukan dari setoran yang lolos kurasi. Mutu dihukum di jalur jenjang, bukan di sini |
 | Ambang beku | Ikut jenjang: Pemula 5, Perunggu 7, Perak 10, Emas 20, Platinum 60, Diamond 120 hari kerja (≈5,5 bulan). Kolom `jenjang.hari_beku` |
 | Status `revisi` | Penolakan yang tak menghukum — berkas boleh diganti, TIDAK ikut membagi akurasi. Untuk penyetor beritikad baik yang datanya perlu diperbaiki |
@@ -1022,7 +1022,7 @@ Lihat #143 untuk pilihan jalurnya.
 - **Istilah yang benar: BROKER SUMMARY**, bukan "orderbook". Yang TERLIHAT pengguna sudah bersih (termasuk judul contoh di galeri panduan, diperbaiki di DB 16 Agu). Yang masih memakai istilah lama adalah **kontrak teknis**: nama path storage `{TICKER}-orderbook.ext`, kolom `setoran.jenis`, tabel `contoh_orderbook`, dan fungsi SQL `hitung_orderbook_hari()` — menggantinya berarti memindahkan berkas lama dan menulis ulang kebijakan storage, jadi ditahan sampai ada alasan yang lebih besar (#144). Jangan menambah pemakaian baru di teks yang dibaca pengguna.
 - **Mengubah nilai status/enum wajib disertai sapuan pembacanya.** Migrasi #142 mengganti `'ditolak'` → `'dihapus'` tanpa memeriksa siapa yang MEMBACA nilai itu; enam objek SQL tertinggal menyaring nilai yang tak pernah ada lagi, dan akibatnya diam — setoran terhapus tetap memakan kuota, mengunci emitennya, dan akurasi jenjang jadi selalu 100%. Cara memeriksanya satu perintah: `select proname from pg_proc where prosrc like '%<nilai lama>%'` ditambah `pg_policies` untuk `qual`/`with_check`.
 - **Nada pesan ke kontributor** berbentuk apresiasi, bukan pemberitahuan penolakan. Setoran yang disetujui tapi tak dimuat di edisi harus terbaca sebagai terima kasih atas kerjanya — pengakuan di depan, keterangan teknis di belakang.
-- **Harga apa pun** yang ditampilkan wajib lewat `keFraksi()` — lihat `docs/pedoman-harga-bei.md`. Kecuali rata-rata biaya (cost basis) hasil hitungan, yang memang tak wajib jatuh di tick.
+- **Harga apa pun** yang ditampilkan wajib lewat `keFraksi()` — lihat `docs/data/pedoman-harga-bei.md`. Kecuali rata-rata biaya (cost basis) hasil hitungan, yang memang tak wajib jatuh di tick.
 - **Grid pembungkus halaman** wajib `minmax(0, 1fr)`, bukan `auto`. Kolom `auto` melebar mengikuti anak terlebar (tabel ber-min-width), dan karena `.dasbor-main` memotong bukan menggulung, kelebihannya jadi tak terjangkau di ponsel. Ditemukan pada Seasonality 15 Agu 2026.
 
 ## Keputusan: kuartal XBRL ditampilkan DISKRET (18 Agu 2026)
@@ -1227,7 +1227,7 @@ periode, tabel admin di ponsel, rute cadangan, Stock Detail baca `?sym=`.
 | D7 | 3.099 dari 9.665 mata uang masih TAKSIRAN | 2020/2021/2025 audit dan 2026 TW2 tak pernah terarsip mentahnya. Menaikkannya jadi bacaan butuh unduh ulang |
 | D8 | Sembilan lompatan neraca belum terjelaskan | Empat wajar (ekuitas melintasi nol), sisanya cacat di sumber IDX sendiri |
 | D9 | `potongRentang` jadi kode mati | **Terkonfirmasi 19 Agu**: didefinisikan `grafikEmiten.ts:138`, dipanggil **hanya** oleh 5 tempat di `grafikEmiten.test.ts` dan disebut satu komentar di `kerangkaWaktu.ts:22`. Nol pemanggil produksi. Buang di sapuan kebersihan |
-| D10 | Satu baris **`docs/status-panen.md:79`** salah *(bukan `CLAUDE.md` — entri lama menyebut berkas yang keliru)* | "XBRL IDX berhenti di tahun buku 2019" benar untuk DAFTAR laporan, salah untuk ISI-nya |
+| D10 | Satu baris **`docs/panen/status-panen.md:79`** salah *(bukan `CLAUDE.md` — entri lama menyebut berkas yang keliru)* | "XBRL IDX berhenti di tahun buku 2019" benar untuk DAFTAR laporan, salah untuk ISI-nya |
 | D11 | **Perbesar flyout submenu rail** | Johan: *"dibuat agak besar juga sub menu nya supaya lebih enak baca nya"*. Terukur di `lantai.css:245-280`: item `font-size: 12.5px`, `padding: 6px 7px` → tinggi baris **±29px**, di bawah target sentuh **44px** yang jadi aturan proyek sendiri. Kode 3-huruf (`.dasbor-rail-fly-kode`) dan judul kelompok (`.dasbor-rail-flyout-jd`) dua-duanya **9,5px** — di bawah ambang nyaman baca. Lebar panel `min-width: 208px`. Yang perlu naik: tinggi baris ke ≥44px, teks item ke ~13,5–14px, judul & kode ke ~10,5px, dan lebar panel menyesuaikan. **Jangan** menaikkan ukuran dengan menambah `gap` saja — yang menentukan target sentuh adalah tinggi baris, bukan jarak antar baris |
 
 **Peringatan yang harus dibaca sebelum menyentuh D2/D3:** jangan pernah

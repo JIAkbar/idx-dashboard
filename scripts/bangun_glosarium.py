@@ -11,8 +11,8 @@ Korpus yang ditambang (lihat SUMBER di bawah):
   - arus-pasar/edisi/*.json          (edisi Arus Pasar harian)
   - arus-pasar/keluaran/*.analisa.json (label/risiko/arah hasil analisa)
   - arus-pasar/bedah/*.json          (bedah arus saham per emiten)
-  - docs/pedoman-harga-bei.md, docs/rencana-berjalan.md,
-    docs/sumber-fundamental-idx.md
+  - docs/data/pedoman-harga-bei.md, docs/rencana-berjalan.md,
+    docs/data/sumber-fundamental-idx.md
   - app/src/lib/radar/*.ts, app/src/lib/skor/*.ts, app/src/lib/fraksiHarga.ts
 
 Jalankan: python scripts/bangun_glosarium.py
@@ -32,9 +32,9 @@ SUMBER = [
     "arus-pasar/edisi",
     "arus-pasar/keluaran (*.analisa.json)",
     "arus-pasar/bedah",
-    "docs/pedoman-harga-bei.md",
+    "docs/data/pedoman-harga-bei.md",
     "docs/rencana-berjalan.md",
-    "docs/sumber-fundamental-idx.md",
+    "docs/data/sumber-fundamental-idx.md",
     "app/src/lib/radar",
     "app/src/lib/skor",
     "app/src/lib/fraksiHarga.ts",
@@ -46,9 +46,9 @@ JSON_GLOBS = [
     "arus-pasar/bedah/*.json",
 ]
 MD_FILES = [
-    "docs/pedoman-harga-bei.md",
+    "docs/data/pedoman-harga-bei.md",
     "docs/rencana-berjalan.md",
-    "docs/sumber-fundamental-idx.md",
+    "docs/data/sumber-fundamental-idx.md",
 ]
 TS_FILES = [
     "app/src/lib/radar/arsip.ts",

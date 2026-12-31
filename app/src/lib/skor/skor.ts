@@ -1,5 +1,5 @@
 /**
- * Port 1:1 dari arus-pasar/build.py (§ Skor model, METODOLOGI-ANALISA.md §7).
+ * Port 1:1 dari arus-pasar/build.py (§ Skor model, docs/METODOLOGI-ANALISA.md §7).
  * Bobot: Technical 35 / Big Money Flow 30 / Risk-reward 20 / Liquidity 10 / IHSG sensitivity 5.
  * Setiap fungsi di sini punya padanan nama Python persis — jaga tetap sinkron kalau build.py berubah.
  */

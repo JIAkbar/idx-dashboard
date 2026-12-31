@@ -2,11 +2,11 @@
 
 Audit baca-saja, 17 Agustus 2026. Tidak ada kode diubah. Metode: lima sesi
 paralel baca-penuh (bukan grep) atas seluruh halaman `app/src/views/dasbor/`
-dan `app/src/views/admin/` yang didaftar di `docs/spek-kendali.md`, disintesis
+dan `app/src/views/admin/` yang didaftar di `docs/desain/spek-kendali.md`, disintesis
 di sini. Setiap baris punya `file:baris` — kalau meleset karena baris bergeser
 sesudah audit ini, cari nama kelas/fungsi yang disebut, bukan nomor baris.
 
-Rujukan mengikat: `docs/spek-kendali.md` (sepuluh keluhan K1–K10 + prinsip).
+Rujukan mengikat: `docs/desain/spek-kendali.md` (sepuluh keluhan K1–K10 + prinsip).
 
 ---
 

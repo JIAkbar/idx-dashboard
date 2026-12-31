@@ -69,7 +69,7 @@ itu yang menentukan urutan — bukan besar-kecilnya saja.
 
 | ☐ | Urut | Fase | Tugas | Bergantung | Membuka |
 |---|---|---|---|---|---|
-| ☐ | 13 | **C2** | Indikator per emiten — **SEBAGIAN, jauh lebih maju dari yang tertulis dulu**. Spek: `docs/spek-indikator.md` (4 grup) | — | **Sudah:** MA, EMA, RSI, MACD, Bollinger, **OBV**, ATR sebagai instans **berparameter** yang bisa dipasang berkali-kali, plus pola Double Bottom & Lonjakan Volume dan template `localStorage` — `lib/dasbor/grafikEmiten.ts` (1.010 baris), `5bdc09b8` `2aa235ef` `f39fb953` `09bdd051`. **Grup 1 & VWAP SELESAI 19 Agu** — Stochastic, StochRSI, Williams %R, VWAP kini jenis terkurasi sendiri (`katalogIndikator.ts:126` `ID_SUDAH_ADA`), rumusnya dari pustaka, semuanya bervonis `BEKERJA` di `docs/riset/audit-indikator.tsv`. **Prasyarat #130 dengan sendirinya hilang.** **Belum:** Grup 3 **Wyckoff Phase** (nol jejak) · seluruh **Grup 4 Harmonic** (nol jejak). Data OHLCV kini **10 tahun** (`ce0b03e`, median 2.256 baris/emiten), bukan 5 |
+| ☐ | 13 | **C2** | Indikator per emiten — **SEBAGIAN, jauh lebih maju dari yang tertulis dulu**. Spek: `docs/desain/spek-indikator.md` (4 grup) | — | **Sudah:** MA, EMA, RSI, MACD, Bollinger, **OBV**, ATR sebagai instans **berparameter** yang bisa dipasang berkali-kali, plus pola Double Bottom & Lonjakan Volume dan template `localStorage` — `lib/dasbor/grafikEmiten.ts` (1.010 baris), `5bdc09b8` `2aa235ef` `f39fb953` `09bdd051`. **Grup 1 & VWAP SELESAI 19 Agu** — Stochastic, StochRSI, Williams %R, VWAP kini jenis terkurasi sendiri (`katalogIndikator.ts:126` `ID_SUDAH_ADA`), rumusnya dari pustaka, semuanya bervonis `BEKERJA` di `docs/riset/audit-indikator.tsv`. **Prasyarat #130 dengan sendirinya hilang.** **Belum:** Grup 3 **Wyckoff Phase** (nol jejak) · seluruh **Grup 4 Harmonic** (nol jejak). Data OHLCV kini **10 tahun** (`ce0b03e`, median 2.256 baris/emiten), bukan 5 |
 | ☑ | ~~14~~ | **Chart 3** | ~~Chart dasar: lilin + volume + zoom~~ — **SELESAI 17 Agu**: rute `/grafik` terdaftar `App.tsx:113`, `GrafikEmiten.tsx` + `3d47eca5`; sesudahnya bertambah jenis chart Lilin/Garis (`57555f33`) dan perbesar/perkecil/muat-semua (`f03be621`) | — | `/chart` TradingView **tetap ada** dan memang halaman lain — jangan dikira ini belum jalan gara-gara itu |
 | ☑ | ~~14~~ | **C3** | ~~Screener seluruh emiten~~ — **SELESAI 19 Agu**: tab **Semua** di `/kartu?tab=semua`, 383 emiten, 9 kolom bisa diurut, chip saringan berkalimat kondisi, paginasi 100/25 | C2 (sebagian ✅) + B1 ✅ | `1d58712b` · `kartuRingkas.ts` + `ringkas.json` + `kartuRingkas.test.ts`. `tsc` bersih, **770/770 uji**. Dua ukuran layar: badan `scrollWidth − clientWidth = 0`, tabel 807px menggulung di wadah 394px |
 | ☐ | 15 | **A2** | Bedah Emiten — 12 section, satu commit per section | A0 ✅ + A1 | Padanan sple-mf, plus Altman Z & F-Score yang tak mereka punya. **BELUM sebagai halaman.** Jangan tertukar: `arus-pasar/build_bedah.py` + tab admin `BedahTab` itu **edisi terbitan** "Deep Dive" (dulu "Bedah Arus Saham", diganti nama 21 Agu 2026), bukan halaman analisa 12 section |
@@ -77,7 +77,7 @@ itu yang menentukan urutan — bukan besar-kecilnya saja.
 | ☑ | ~~18~~ | **A3** | ~~Panen laporan keuangan resmi IDX (XLSX ber-XBRL)~~ — **SELESAI 17 Agu**: `scripts/panen_keuangan_idx.py`, `data-idx/json/keuangan_idx/` **943 berkas, nol yang kosong** (`1e4a40be`), lalu disambungkan ke panel Stock Detail (`bde4b97e`) | ~~A2~~ — ternyata tak perlu menunggu A2 | Menutup 313 emiten yang **tak bisa** ditutup lewat yfinance sama sekali |
 | ☐ | 17 | **B3** | Pemegang saham pengendali | ~~A3~~ ✅ **penghalangnya sudah hilang** | Menutup celah kepemilikan lewat perusahaan perantara. **BELUM** — nol kata `pengendali` di `scripts/` maupun `app/src`. **Naik dari urut 19**: prasyarat A3 sudah selesai dan mentah XBRL-nya sudah diarsipkan di `_arsip-mentah/`, jadi menambah ruas ini **tak berbiaya jaringan sama sekali** |
 | ☐ | 18 | **#166** | Rakit ulang mesin Mingguan & Bulanan — **SEBAGIAN** | — | **Sudah:** Bulanan kini **murni agregat** (sampul, scorecard, statistik, peringkat — nol halaman emiten salinan harian, `build_monthly.py:391-397`); Mingguan dapat halaman **Pola Sepekan** + ringkasan mingguan + strip Progresi Skor (`284f0003`, `39545443`). **Belum:** halaman per-emiten Mingguan **masih memanggil `halaman_emiten()` milik `build.py`** (`build_weekly.py:469`) — itu sumber keluhan "identik dengan edisi harian" |
-| ☑ | ~~21~~ **NAIK** | **#170** | **Selesai 18 Agu** (K1/K2/K3/K5/K8/K10 + seluruh temuan audit); K4/K6/K7 menunggu keputusan Johan. Penyeragaman kendali — **spek: `docs/spek-kendali.md`** (10 keluhan verbatim). Tahap: audit → komponen kanonis → terapkan per halaman | — | **Diangkat jadi pekerjaan utama 17 Agu** atas perintah Johan; alasan "sengaja terakhir" dibatalkan |
+| ☑ | ~~21~~ **NAIK** | **#170** | **Selesai 18 Agu** (K1/K2/K3/K5/K8/K10 + seluruh temuan audit); K4/K6/K7 menunggu keputusan Johan. Penyeragaman kendali — **spek: `docs/desain/spek-kendali.md`** (10 keluhan verbatim). Tahap: audit → komponen kanonis → terapkan per halaman | — | **Diangkat jadi pekerjaan utama 17 Agu** atas perintah Johan; alasan "sengaja terakhir" dibatalkan |
 
 ### Menunggu pembahasan, bukan menunggu giliran
 
@@ -126,7 +126,7 @@ mengira ada baris yang hilang. Satu baris benar-benar **berpindah tempat**:
 > `docs/jejak-permintaan.md` — itu yang menjawab "kenapa baris ini ada",
 > yang tak terjawab papan centang mana pun.
 >
-> Rencana kerjanya **sudah tertulis lengkap** di `docs/workflow-fundamental.md`
+> Rencana kerjanya **sudah tertulis lengkap** di `docs/data/workflow-fundamental.md`
 > (jalur A/B/C), risetnya di `docs/riset/sple/`. Jangan menyusun ulang — tabel
 > di bawah cuma papan centangnya.
 
@@ -410,7 +410,7 @@ ke berkas ceklist ini** — berkas ceklist bukan bukti bahwa kodenya ada.
 
 - **#130** divergensi tiga lapis — **tak ada jejak sama sekali** di `app/src`
   (grep `divergensi`/`stochastic` kosong; satu-satunya kecocokan "divergensi
-  asing" itu konsep lain). `docs/spek-indikator.md` baru spek. Butuh indikator
+  asing" itu konsep lain). `docs/desain/spek-indikator.md` baru spek. Butuh indikator
   (termasuk Stochastic) lebih dulu.
 - **#129** bandarmologi — diparkir atas keputusan Johan. Penghalangnya tetap
   sama: `GetBrokerSummary` mengabaikan `stockCode`, hasilnya selalu level pasar.
@@ -481,5 +481,5 @@ membuktikan sebuah fitur hidup adalah ada yang **memanggilnya**.
    satu-satunya penghalang tersisa) **dan** C3. Urutan ringan→mahal itu perintah
    Johan, jadi pemindahannya juga harus dari Johan.
 2. **#170 K4/K6/K7** tetap menunggu — pertanyaannya di
-   `docs/spek-kendali.md` bagian "Yang TIDAK dikerjakan".
+   `docs/desain/spek-kendali.md` bagian "Yang TIDAK dikerjakan".
 3. **#168** cara scraping arsip berita — tetap menunggu pembahasan.

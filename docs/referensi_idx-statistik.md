@@ -225,7 +225,7 @@ Angka 24/36 adalah batas atas asumsi linear; yang sah adalah mengukur 1 jam pada
 
 - **URL / endpoint:** `https://www.idx.co.id/primary/Statistic/GetStatistic` (`download_idx.py:62`) untuk daftar + unduhan PDF dari `idx.co.id/id/data-pasar/...`; parser `parse_idx_pdf.py` (harian), `parse_idx_weekly.py`, `parse_idx_monthly.py` (`MS<YYMM>-E`)
 - **Jenis:** dataset unduhan (PDF resmi IDX)
-- **Akses & batasan:** rumahan (`JALANKAN_OTOMATIS.bat`, `download_idx.py --hari-ini --jenis semua`); PDF harian kadang terbit sore → cadangan Yahoo `^JKSE` sementara (J6). Mingguan ikut `update.yml` (Actions).
+- **Akses & batasan:** rumahan (`scripts/jalankan/JALANKAN_OTOMATIS.bat`, `download_idx.py --hari-ini --jenis semua`); PDF harian kadang terbit sore → cadangan Yahoo `^JKSE` sementara (J6). Mingguan ikut `update.yml` (Actions).
 - **Berkas lokal:** `data-idx/json/index.json` + `ds_<YYYYMMDD>.json` (146 hari, isi terakhir 21 Agu 2026), `index_weekly.json` + `ws_*` (33 pekan, 14 Agu), `index_monthly.json` + `ms_*` (11 bulan, Sep 2025–Jul 2026)
 - **Dipakai untuk:** Beranda, Indeks Dunia, Top Stocks, Top Broker (broker level pasar dari PDF), Sektor & Indeks, Statistik Berkala (chip Bulanan #203), Radar, Bulletin, `tanggalBursa.ts`
 - **Bukti di kode:** `scripts/download_idx.py:62`, `app/src/lib/dasbor/dataHarian.ts:4,184`, `statistikBerkala.ts:296-297`, `views/dasbor/TopBroker.tsx`
@@ -1010,7 +1010,7 @@ Temuan: 11 dari 12 varian (NEGO, TUNAI, FOREIGN, NET) **baru di arsip mentah**, 
 
 | Metode | Sumber | Skrip | Pemicu / jadwal | Jalan di |
 |---|---|---|---|---|
-| API JSON situs dengan User-Agent peramban + jeda (`idx_net.get`) | IDX `GetStockSummary`, `GetBrokerSummary`, `GetFinancialReport`+XLSX, `GetCompanyProfiles(Detail)`, berita/pengumuman | `panen_asing.py`, `sinkron_emiten.py`, `fetch_broker_summary.py`, `panen_keuangan_idx.py`, `panen_profil_idx.py`, `panen_sektor_idx.py`, `panen_kabar.py` | `panen-harian-rumah.yml` (self-hosted, Sen–Jum 18:30 WIB: daftar emiten → OHLC → asing → segarkan harga → broker pasar → broker per emiten 12 varian → kartu → kandidat deep dive → valuasi → seasonality); `panen-kabar-rumah.yml` tiap 2 jam; `JALANKAN_OTOMATIS.bat` [1–8]; manual "Panen Lagi" | IP rumahan wajib — datacenter 403 |
+| API JSON situs dengan User-Agent peramban + jeda (`idx_net.get`) | IDX `GetStockSummary`, `GetBrokerSummary`, `GetFinancialReport`+XLSX, `GetCompanyProfiles(Detail)`, berita/pengumuman | `panen_asing.py`, `sinkron_emiten.py`, `fetch_broker_summary.py`, `panen_keuangan_idx.py`, `panen_profil_idx.py`, `panen_sektor_idx.py`, `panen_kabar.py` | `panen-harian-rumah.yml` (self-hosted, Sen–Jum 18:30 WIB: daftar emiten → OHLC → asing → segarkan harga → broker pasar → broker per emiten 12 varian → kartu → kandidat deep dive → valuasi → seasonality); `panen-kabar-rumah.yml` tiap 2 jam; `scripts/jalankan/JALANKAN_OTOMATIS.bat` [1–8]; manual "Panen Lagi" | IP rumahan wajib — datacenter 403 |
 | Unduh PDF resmi + parse | IDX statistik harian/mingguan/bulanan | `download_idx.py`, `parse_idx_pdf.py`, `parse_idx_weekly.py`, `parse_idx_monthly.py` | `update.yml` (ubuntu, 21:00/23:00/01:00 WIB, + cadangan IHSG Yahoo), `update-rumah.yml` (22:00/02:00), bat [1–3] | awan + rumahan |
 | API dengan token login akun (`stockbit_token.py` refresh) | Stockbit `chartbit`, `marketdetectors`, `keystats`, `emitten` | `panen_ohlcv_stockbit.py`, `panen_broker_harian.py` / `backfill_broker_massal.py --paralel 12`, `panen_keystats_stockbit.py`, `panen_profil_stockbit.py`, `panen_info_stockbit.py` | "Panen Lagi"; langkah 3d CI rumahan (harian); ohlcv/keystats/profil/info berkala, bukan harian (churn git ±101 MB/hari) | rumahan |
 | Scrape HTML / JSON situs | IPOT (HTML + ajax), Stockbit Snips (Squarespace `?format=json`, sitemap) | `panen_kabar.py`, `panen_ipot_arsip.py`, `panen_snips.py` | `panen-kabar.yml` (ubuntu, tiap 2 jam) — Snips belum pernah jalan | awan |
@@ -1550,7 +1550,7 @@ menang atas segel asli) dan merah kalau ada catatan terbit yang angkanya sudah t
 
 | Istilah di layar | Rumus | Sumber data | Jendela per halaman | Dipakai di | Keputusan |
 |---|---|---|---|---|---|
-| Harga rata-rata beli broker ("Rata-rata beli, N hari") | Σ nilai beli ÷ (Σ lot beli × 100) seluruh hari dalam jendela, fungsi `hargaRata` | arsip broker per emiten Stockbit, gudang `broker_tahunan/` | Aliran Dana: rentang aktif; Neo Inventory: 126 hari bursa terakhir; Trader Papan: rentang pilihan | Aliran Dana tab Overview, Neo Papan tab Inventory (Posisi 6 Bulan), Trader Papan | Johan 15 Sep 2026 *"R2 saja, jendela ditulis di samping angkanya"* (#202); tabel pembanding `docs/pembanding-rumus-floor-broker.md` |
+| Harga rata-rata beli broker ("Rata-rata beli, N hari") | Σ nilai beli ÷ (Σ lot beli × 100) seluruh hari dalam jendela, fungsi `hargaRata` | arsip broker per emiten Stockbit, gudang `broker_tahunan/` | Aliran Dana: rentang aktif; Neo Inventory: 126 hari bursa terakhir; Trader Papan: rentang pilihan | Aliran Dana tab Overview, Neo Papan tab Inventory (Posisi 6 Bulan), Trader Papan | Johan 15 Sep 2026 *"R2 saja, jendela ditulis di samping angkanya"* (#202); tabel pembanding `docs/data/pembanding-rumus-floor-broker.md` |
 
 "Floor" tidak lagi dipakai di layar: dua arti lamanya (beli termurah satu hari; harga pasar terendah saat broker net beli) tidak ditampilkan.
 
